@@ -1,7 +1,7 @@
 {
-  "name": "nexora-pinterest-backend",
+  "name": "nexora-backend",
   "version": "1.0.0",
-  "description": "Backend proxy that keeps Pinterest API credentials server-side for Nexora Chat.",
+  "description": "Backend proxy for Nexora Chat: keeps GIPHY API credentials server-side and handles media uploads to Supabase Storage.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

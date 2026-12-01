@@ -41,7 +41,7 @@ import { getFirestore, doc, getDoc, updateDoc, serverTimestamp } from "https://w
   try { const app = getApp(); fb = { auth: getAuth(app), db: getFirestore(app) }; }
   catch (err) { console.warn('[profile] Firebase unavailable — using local profile data only.', err); }
 
-  // Same backend Nexora already uses for Pinterest/GIPHY proxying (server.js
+  // Same backend Nexora already uses for GIPHY proxying (server.js
   // on Render) — it now also exposes POST/DELETE /api/upload, forwarding to
   // Supabase Storage with the service_role key, which must never reach the
   // browser directly.
@@ -166,7 +166,7 @@ import { getFirestore, doc, getDoc, updateDoc, serverTimestamp } from "https://w
      own backend (server.js → Supabase Storage) rather than talking to a
      storage SDK directly from the browser — the backend holds the one
      secret (Supabase's service_role key) this needs, same posture as the
-     existing Pinterest/GIPHY proxying. `path` keeps the same shape callers
+     existing GIPHY proxying. `path` keeps the same shape callers
      already use (e.g. `avatars/{uid}`, `hubs/{hubId}/icon`) — the first
      segment becomes the storage "folder", and the whole path is used
      as-is so re-uploads overwrite rather than pile up. The server only
