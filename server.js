@@ -20,6 +20,14 @@ const { ALLOWED_ORIGIN, PORT } = process.env;
 
 const app = express();
 
+// Render (and most hosts like it) sit in front of this app as a reverse
+// proxy, adding an X-Forwarded-For header with the real client IP. Express
+// ignores that header by default, which makes express-rate-limit unable to
+// tell users apart by IP (and it refuses to run at all until this is set).
+// `1` means "trust exactly one hop" — Render's own edge proxy — not an
+// arbitrary client-supplied header.
+app.set('trust proxy', 1);
+
 // Lock CORS down to your actual frontend origin(s). Never '*' here — this
 // server holds secrets, so only your own deployed Nexora frontend should be
 // allowed to call it.
