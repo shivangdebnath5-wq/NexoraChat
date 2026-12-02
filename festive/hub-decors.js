@@ -4,9 +4,16 @@
    A small glowing hammer button in the HUB header (top-right) switches that Hub from Chat Mode to an
    editing-only workspace: messages are hidden (never deleted) and chatting is disabled until you press
    "Return to Chat". A side panel offers: Backgrounds · Banners · Ambient Effects · Patterns ·
-   Seasonal Decors (Diyas, Hanging Diyas, Garlands, Lanterns, Bells & Chimes, Rangoli — images in /festive/decor).
+   plus a locked "Christmas Decorations — Coming Soon" teaser section.
 
-   PLACEMENT RULES (each decoration type has its own highlighted zone):
+   The Diwali-era seasonal decor pack (Diyas, Hanging Diyas, Garlands, Lanterns, Bells & Chimes,
+   Rangoli — images in /festive/decor) has been retired from this picker as of the Christmas update.
+   Its catalog entries (SPRITES) and any Diwali-flavoured BACKGROUNDS/BANNERS/PATTERNS entries are kept
+   in this file and marked `legacy: true` rather than deleted, purely so a Hub that already has one of
+   them applied (a placed item, a background, a banner, or a pattern) keeps rendering exactly as it did
+   before — new ones just can't be added from the panel anymore.
+
+   PLACEMENT RULES (for any legacy decor still placed on a Hub — each type has its own zone):
      • Garlands, Hanging Diyas, Lanterns, Bells  → hang from the top rail, directly under the header
      • Diyas                                     → sit on the floor, near the bottom
      • Rangoli                                   → need open space (no overlap with other decor)
@@ -258,28 +265,28 @@
      "h": 110
     }
   };                 // id -> { name, w, h }  (the /decor folder)
-  const SEASONAL = [                                    // [folder, label, icon, zone hint]
-    ['diyas', 'Diyas', '🪔', 'Sit on the floor'], ['hanging-diyas', 'Hanging Diyas', '🪔', 'Hang from the top'],
-    ['garlands', 'Garlands', '🌼', 'Hang from the top'], ['lanterns', 'Lanterns', '🏮', 'Hang from the top'],
-    ['bells', 'Bells & Chimes', '🔔', 'Hang from the top'], ['rangoli', 'Rangoli', '🌸', 'Need open space']
-  ];
+  // `legacy: true` below marks the retired Diwali-era entries: they're hidden
+  // from the picker (filtered out in panelHTML) but kept in these arrays and
+  // in SPRITES above so any Hub that already has one applied (background,
+  // banner, pattern, or a placed item) keeps rendering exactly as before —
+  // nothing already on a Hub is deleted or silently dropped.
   const BACKGROUNDS = [
     { id: 'none', name: 'Default', css: '' },
     { id: 'midnight-indigo', name: 'Midnight Indigo', css: 'linear-gradient(160deg,#1B2048 0%,#0B0F26 100%)' },
-    { id: 'diwali-gold', name: 'Diwali Gold', css: 'radial-gradient(900px 560px at 15% 105%,rgba(214,168,75,.34),transparent 62%),radial-gradient(700px 480px at 90% -5%,rgba(245,217,138,.16),transparent 60%),linear-gradient(170deg,#12163A,#090D20)' },
+    { id: 'diwali-gold', name: 'Diwali Gold', css: 'radial-gradient(900px 560px at 15% 105%,rgba(214,168,75,.34),transparent 62%),radial-gradient(700px 480px at 90% -5%,rgba(245,217,138,.16),transparent 60%),linear-gradient(170deg,#12163A,#090D20)', legacy: true },
     { id: 'royal-magenta', name: 'Royal Magenta', css: 'radial-gradient(800px 520px at 80% 0%,rgba(232,95,199,.28),transparent 60%),linear-gradient(155deg,#3b0d3e,#170626)' },
     { id: 'emerald-night', name: 'Emerald Night', css: 'radial-gradient(800px 520px at 10% 100%,rgba(52,211,153,.2),transparent 60%),linear-gradient(160deg,#0f4636,#061914)' },
-    { id: 'marigold-dusk', name: 'Marigold Dusk', css: 'radial-gradient(900px 560px at 50% 110%,rgba(255,159,28,.38),transparent 62%),linear-gradient(170deg,#4a151b,#1f0812)' },
-    { id: 'rangoli-warm', name: 'Rangoli Warm', css: 'radial-gradient(700px 500px at 20% 20%,rgba(255,92,138,.26),transparent 60%),radial-gradient(700px 500px at 85% 90%,rgba(255,170,60,.26),transparent 60%),linear-gradient(160deg,#2a0f2e,#150a1c)' },
+    { id: 'marigold-dusk', name: 'Marigold Dusk', css: 'radial-gradient(900px 560px at 50% 110%,rgba(255,159,28,.38),transparent 62%),linear-gradient(170deg,#4a151b,#1f0812)', legacy: true },
+    { id: 'rangoli-warm', name: 'Rangoli Warm', css: 'radial-gradient(700px 500px at 20% 20%,rgba(255,92,138,.26),transparent 60%),radial-gradient(700px 500px at 85% 90%,rgba(255,170,60,.26),transparent 60%),linear-gradient(160deg,#2a0f2e,#150a1c)', legacy: true },
     { id: 'deep-space', name: 'Deep Space', css: 'radial-gradient(700px 480px at 70% 20%,rgba(120,90,255,.24),transparent 60%),linear-gradient(180deg,#0a0b1e,#020309)' }
   ];
   const BANNERS = [
     { id: 'none', name: 'None' },
-    { id: 'marigold-toran', name: 'Marigold Toran', sprites: ['garlands/marigold-toran-2', 'garlands/marigold-toran-3', 'garlands/marigold-toran-4', 'garlands/marigold-toran-5'], scale: 1 },
-    { id: 'diya-line', name: 'Hanging Diyas', sprites: ['hanging-diyas/hanging-diya-1', 'hanging-diyas/hanging-diya-4', 'hanging-diyas/hanging-diya-3', 'hanging-diyas/hanging-diya-2', 'hanging-diyas/hanging-diya-6'], scale: 1.1 },
-    { id: 'lantern-row', name: 'Lantern Row', sprites: ['lanterns/lantern-trio', 'lanterns/glow-orb', 'lanterns/glow-drop', 'lanterns/glow-orb-small'], scale: 1 },
-    { id: 'bell-chimes', name: 'Bell Chimes', sprites: ['bells/bell-chimes-trio', 'bells/rainbow-diya-bells', 'bells/pink-diya-bell', 'bells/blue-diya-bell', 'bells/bell-flower'], scale: 1.05 },
-    { id: 'festive-mix', name: 'Festive Mix', sprites: ['garlands/marigold-toran-1', 'lanterns/glow-orb-small', 'hanging-diyas/diya-chain-twin-1', 'bells/bell-flower', 'lanterns/glow-drop', 'hanging-diyas/hanging-diya-5'], scale: 1 }
+    { id: 'marigold-toran', name: 'Marigold Toran', sprites: ['garlands/marigold-toran-2', 'garlands/marigold-toran-3', 'garlands/marigold-toran-4', 'garlands/marigold-toran-5'], scale: 1, legacy: true },
+    { id: 'diya-line', name: 'Hanging Diyas', sprites: ['hanging-diyas/hanging-diya-1', 'hanging-diyas/hanging-diya-4', 'hanging-diyas/hanging-diya-3', 'hanging-diyas/hanging-diya-2', 'hanging-diyas/hanging-diya-6'], scale: 1.1, legacy: true },
+    { id: 'lantern-row', name: 'Lantern Row', sprites: ['lanterns/lantern-trio', 'lanterns/glow-orb', 'lanterns/glow-drop', 'lanterns/glow-orb-small'], scale: 1, legacy: true },
+    { id: 'bell-chimes', name: 'Bell Chimes', sprites: ['bells/bell-chimes-trio', 'bells/rainbow-diya-bells', 'bells/pink-diya-bell', 'bells/blue-diya-bell', 'bells/bell-flower'], scale: 1.05, legacy: true },
+    { id: 'festive-mix', name: 'Festive Mix', sprites: ['garlands/marigold-toran-1', 'lanterns/glow-orb-small', 'hanging-diyas/diya-chain-twin-1', 'bells/bell-flower', 'lanterns/glow-drop', 'hanging-diyas/hanging-diya-5'], scale: 1, legacy: true }
   ];
   const AMBIENT = [
     { id: 'embers', name: 'Floating Embers', icon: '✨', hint: 'Warm sparks drift upward' },
@@ -290,9 +297,9 @@
   ];
   const PATTERNS = [
     { id: 'none', name: 'None' },
-    { id: 'spr:patterns/pink-mandala', name: 'Pink Mandala', sprite: 'patterns/pink-mandala', size: 110 },
-    { id: 'spr:patterns/magenta-bloom', name: 'Magenta Bloom', sprite: 'patterns/magenta-bloom', size: 110 },
-    { id: 'spr:patterns/teal-mandala', name: 'Teal Mandala', sprite: 'patterns/teal-mandala', size: 110 },
+    { id: 'spr:patterns/pink-mandala', name: 'Pink Mandala', sprite: 'patterns/pink-mandala', size: 110, legacy: true },
+    { id: 'spr:patterns/magenta-bloom', name: 'Magenta Bloom', sprite: 'patterns/magenta-bloom', size: 110, legacy: true },
+    { id: 'spr:patterns/teal-mandala', name: 'Teal Mandala', sprite: 'patterns/teal-mandala', size: 110, legacy: true },
     { id: 'css:dots', name: 'Gold Dots', css: 'radial-gradient(circle,#F5D98A 1.4px,transparent 1.8px)', size: 26 },
     { id: 'css:diamonds', name: 'Diamonds', css: 'linear-gradient(45deg,#F5D98A 25%,transparent 25%,transparent 75%,#F5D98A 75%),linear-gradient(45deg,#F5D98A 25%,transparent 25%,transparent 75%,#F5D98A 75%)', size: 36, pos: '0 0,18px 18px' },
     { id: 'css:stars', name: 'Starfield', css: 'radial-gradient(circle at 20% 30%,#fff 1px,transparent 1.5px),radial-gradient(circle at 70% 70%,#F5D98A 1.2px,transparent 1.7px),radial-gradient(circle at 45% 85%,#fff 0.8px,transparent 1.3px)', size: 90 }
@@ -667,20 +674,23 @@
   const sectionHTML = (id, icon, title, body, open) => `<section class="hd-sec${open ? ' open' : ''}" data-sec="${id}"><button type="button" class="hd-sec-head" data-hd-toggle="${id}" aria-expanded="${!!open}"><span class="hd-sec-icon" aria-hidden="true">${icon}</span><span class="hd-sec-title">${title}</span><span class="hd-sec-badge" data-badge="${id}"></span><span class="hd-chev" aria-hidden="true">›</span></button><div class="hd-sec-body">${body}</div></section>`;
   const tileImg = (id) => `<img src="${spriteUrl(id)}" alt="" loading="lazy" decoding="async" draggable="false">`;
   function panelHTML() {
-    const bg = BACKGROUNDS.map((b) => `<button type="button" class="hd-tile hd-swatch" data-hd-bg="${b.id}" title="${esc(b.name)}"><span class="hd-swatch-art" style="${b.css ? `background:${b.css}` : ''}">${b.css ? '' : '<em>Auto</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
-    const banners = BANNERS.map((b) => `<button type="button" class="hd-tile hd-wide" data-hd-banner="${b.id}" title="${esc(b.name)}"><span class="hd-banner-prev">${b.sprites ? b.sprites.slice(0, 4).map(tileImg).join('') : '<em>None</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
+    const bg = BACKGROUNDS.filter((b) => !b.legacy).map((b) => `<button type="button" class="hd-tile hd-swatch" data-hd-bg="${b.id}" title="${esc(b.name)}"><span class="hd-swatch-art" style="${b.css ? `background:${b.css}` : ''}">${b.css ? '' : '<em>Auto</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
+    const banners = BANNERS.filter((b) => !b.legacy).map((b) => `<button type="button" class="hd-tile hd-wide" data-hd-banner="${b.id}" title="${esc(b.name)}"><span class="hd-banner-prev">${b.sprites ? b.sprites.slice(0, 4).map(tileImg).join('') : '<em>None</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
     const amb = AMBIENT.map((a) => `<button type="button" class="hd-toggle" data-hd-ambient="${a.id}" aria-pressed="false"><span class="hd-toggle-icon" aria-hidden="true">${a.icon}</span><span class="hd-toggle-text"><b>${a.name}</b><small>${a.hint}</small></span><span class="hd-switch" aria-hidden="true"></span></button>`).join('');
-    const pats = PATTERNS.map((p) => `<button type="button" class="hd-tile hd-swatch" data-hd-pattern="${p.id}" title="${esc(p.name)}"><span class="hd-swatch-art hd-pat-prev" style="${p.sprite ? `background-image:url(${spriteUrl(p.sprite)});background-size:44px` : p.css ? `background-image:${p.css};background-size:${Math.round(p.size / 2.2)}px;${p.pos ? 'background-position:' + p.pos.split(',').map((v) => v.trim().replace(/(\d+)px/g, (m, n) => Math.round(n / 2.2) + 'px')).join(',') : ''}` : ''}">${p.id === 'none' ? '<em>None</em>' : ''}</span><span class="hd-tile-name">${esc(p.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
-    const seasonal = SEASONAL.map(([grp, label, icon, hint]) => {
-      const list = Object.keys(SPRITES).filter((id) => id.startsWith(grp + '/'));
-      return `<div class="hd-sub"><div class="hd-sub-head"><span aria-hidden="true">${icon}</span>${label}<em class="hd-zonechip">${hint}</em><small>${list.length}</small></div><div class="hd-grid hd-grid-3">${list.map((id) => `<button type="button" class="hd-tile hd-sprite" data-hd-add="${id}" title="Add ${esc(SPRITES[id].name)} — ${ZONES[KIND(id)].short.toLowerCase()}" aria-label="Add ${esc(SPRITES[id].name)}">${tileImg(id)}<span class="hd-plus" aria-hidden="true">+</span></button>`).join('')}</div></div>`;
-    }).join('');
+    const pats = PATTERNS.filter((p) => !p.legacy).map((p) => `<button type="button" class="hd-tile hd-swatch" data-hd-pattern="${p.id}" title="${esc(p.name)}"><span class="hd-swatch-art hd-pat-prev" style="${p.sprite ? `background-image:url(${spriteUrl(p.sprite)});background-size:44px` : p.css ? `background-image:${p.css};background-size:${Math.round(p.size / 2.2)}px;${p.pos ? 'background-position:' + p.pos.split(',').map((v) => v.trim().replace(/(\d+)px/g, (m, n) => Math.round(n / 2.2) + 'px')).join(',') : ''}` : ''}">${p.id === 'none' ? '<em>None</em>' : ''}</span><span class="hd-tile-name">${esc(p.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
+    const christmasSoon = `<div class="hd-soon">
+      <div class="hd-soon-art" aria-hidden="true"><span class="hd-soon-flake f1">❄</span><span class="hd-soon-flake f2">❄</span><span class="hd-soon-flake f3">❄</span><span class="hd-soon-tree">🎄</span><span class="hd-soon-flake f4">❅</span><span class="hd-soon-flake f5">❆</span></div>
+      <div class="hd-soon-lock" aria-hidden="true">🔒</div>
+      <h3 class="hd-soon-title">Winter Wonderland 2026</h3>
+      <p class="hd-soon-sub">Christmas Decorations</p>
+      <p class="hd-soon-tag">Something magical is on its way…</p>
+    </div>`;
     return `<div class="hd-panel-scroll">
       ${sectionHTML('backgrounds', '🎨', 'Backgrounds', `<div class="hd-grid hd-grid-2">${bg}</div><div id="hd-bg-note" class="hd-note hidden"></div>`, false)}
       ${sectionHTML('banners', '🚩', 'Banners', `<div class="hd-grid hd-grid-2">${banners}</div>`, false)}
       ${sectionHTML('ambient', '✨', 'Ambient Effects', `<div class="hd-toggles">${amb}</div>`, false)}
       ${sectionHTML('patterns', '🔷', 'Patterns', `<div class="hd-grid hd-grid-3">${pats}</div><label class="hd-range"><span>Pattern strength <output id="hd-pat-out"></output></span><input type="range" id="hd-pat-range" min="5" max="60" step="1"></label>`, false)}
-      ${sectionHTML('seasonal', '🪔', 'Seasonal Decors <small>Diwali</small>', `<p class="hd-hint">Tap a decoration to add it — its <b>placement zone</b> lights up on the stage. Drag to move; use the handles to resize, rotate or delete.</p>${seasonal}`, true)}
+      ${sectionHTML('christmas', '🎄', 'Christmas Decorations <small>Coming Soon</small>', christmasSoon, true)}
     </div>
     <div class="hd-selbar hidden" id="hd-selbar">
       <div class="hd-sel-top"><b id="hd-sel-name">Selected</b><em class="hd-zonechip" id="hd-sel-zone"></em><button type="button" class="hd-mini" data-hd-sel="deselect" aria-label="Deselect">✕</button></div>
@@ -766,7 +776,7 @@
     pr.disabled = !work.pattern; pr.value = po; $('#hd-pat-out', editorEl).textContent = po + '%';
     const badge = (id, txt) => { const b = $(`[data-badge="${id}"]`, editorEl); if (b) { b.textContent = txt || ''; b.classList.toggle('on', !!txt); } };
     badge('backgrounds', work.background !== 'none' ? '1' : ''); badge('banners', work.banner !== 'none' ? '1' : '');
-    badge('ambient', work.ambient.length ? String(work.ambient.length) : ''); badge('patterns', work.pattern ? '1' : ''); badge('seasonal', work.items.length ? String(work.items.length) : '');
+    badge('ambient', work.ambient.length ? String(work.ambient.length) : ''); badge('patterns', work.pattern ? '1' : '');
     $('#hd-foot-count', editorEl).textContent = work.items.length ? `${work.items.length} of ${MAX_ITEMS} decorations` : 'No decorations yet';
     const it = selItem(), bar = $('#hd-selbar', editorEl); bar.classList.toggle('hidden', !it);
     if (it) {
@@ -977,9 +987,6 @@
 .hd-note { margin:10px 0 0; padding:9px 11px; font-size:12px; line-height:1.45; color:#E8D9B0; background:rgba(214,168,75,.1); border:1px solid rgba(214,168,75,.3); border-radius:10px; }
 .hd-note.hidden { display:none; }
 #hub-editor .hd-link { width:auto; min-height:0; margin:4px 0 0; padding:0; display:block; background:none; border:0; color:#F5D98A; font-size:12px; font-weight:700; text-decoration:underline; cursor:pointer; }
-.hd-sub { margin-top:12px; }
-.hd-sub-head { display:flex; align-items:center; gap:7px; margin-bottom:8px; font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#B3AFCB; }
-.hd-sub-head small { margin-left:auto; font-weight:600; letter-spacing:0; color:#8F8BAE; }
 .hd-grid { display:grid; gap:8px; }
 .hd-grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .hd-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -994,11 +1001,23 @@
 .hd-banner-prev { display:flex; align-items:flex-start; justify-content:space-evenly; width:100%; height:54px; padding-top:2px; overflow:hidden; border-radius:8px; background:rgba(255,255,255,.04); }
 .hd-banner-prev img { height:100%; width:auto; max-width:30%; object-fit:contain; object-position:top; }
 .hd-banner-prev em { align-self:center; font-style:normal; font-size:11px; color:#8F8BAE; }
-#hub-editor .hd-sprite { aspect-ratio:1; padding:8px; }
-.hd-sprite img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; pointer-events:none; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
-.hd-plus { position:absolute; right:5px; bottom:4px; width:18px; height:18px; display:grid; place-items:center; border-radius:50%; font-size:13px; font-weight:800; line-height:1; color:#090D20; background:#F5D98A; opacity:0; transform:scale(.6); transition:all .18s ease; }
-.hd-sprite:hover .hd-plus, .hd-sprite:focus-visible .hd-plus { opacity:1; transform:none; }
 .hd-toggles { display:flex; flex-direction:column; gap:7px; }
+/* Christmas Decorations — Coming Soon (winter-themed placeholder, locked) */
+.hd-soon { position:relative; padding:22px 14px 20px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; border-radius:12px; overflow:hidden; background:linear-gradient(165deg,rgba(72,120,196,.22),rgba(12,18,40,.5)); border:1px solid rgba(160,205,255,.25); }
+.hd-soon-art { position:relative; width:100%; height:54px; margin-bottom:2px; }
+.hd-soon-flake { position:absolute; color:rgba(210,235,255,.85); text-shadow:0 0 6px rgba(160,210,255,.6); animation:hdSnowDrift 4.5s ease-in-out infinite; }
+.hd-soon-flake.f1 { left:14%; top:2px; font-size:13px; animation-delay:-.4s; }
+.hd-soon-flake.f2 { left:32%; top:18px; font-size:9px; animation-delay:-2.1s; }
+.hd-soon-flake.f3 { right:30%; top:4px; font-size:11px; animation-delay:-1.2s; }
+.hd-soon-flake.f4 { right:16%; top:22px; font-size:15px; animation-delay:-3s; }
+.hd-soon-flake.f5 { left:50%; top:30px; font-size:10px; animation-delay:-.9s; }
+.hd-soon-tree { position:absolute; left:50%; top:4px; transform:translateX(-50%); font-size:30px; filter:drop-shadow(0 0 10px rgba(130,200,160,.45)); }
+@keyframes hdSnowDrift { 0%,100% { transform:translateY(0) rotate(0deg); opacity:.75; } 50% { transform:translateY(6px) rotate(14deg); opacity:1; } }
+.hd-soon-lock { width:30px; height:30px; display:grid; place-items:center; margin:2px 0 6px; border-radius:50%; font-size:13px; background:rgba(160,205,255,.14); border:1px solid rgba(160,205,255,.35); }
+.hd-soon-title { margin:0; font-size:14.5px; font-weight:800; color:#DCEEFF; letter-spacing:.01em; }
+.hd-soon-sub { margin:3px 0 0; font-size:12.5px; font-weight:700; color:#9FD2FF; }
+.hd-soon-tag { margin:8px 0 0; font-size:11.5px; color:#A9B4D6; font-style:italic; }
+@media (prefers-reduced-motion: reduce) { .hd-soon-flake { animation:none; } }
 #hub-editor .hd-toggle { width:100%; min-height:0; margin:0; padding:9px 11px; display:flex; align-items:center; gap:11px; text-align:left; cursor:pointer; color:#EEEAF7; background:rgba(5,8,24,.55); border:1px solid rgba(255,255,255,.1); border-radius:12px; transition:border-color .18s ease, background .18s ease; }
 #hub-editor .hd-toggle:hover { background:rgba(5,8,24,.55); border-color:rgba(214,168,75,.6); }
 #hub-editor .hd-toggle.is-on { border-color:rgba(245,217,138,.7); background:rgba(214,168,75,.12); }
@@ -1103,7 +1122,6 @@
 .hd-stage-chip { max-width:calc(100% - 24px); transition:color .2s ease, border-color .2s ease; }
 .hd-stage-chip.is-bad { color:#FFB4A8; border-color:rgba(255,107,94,.65); }
 #hub-editor .hd-zonechip { margin-left:auto; padding:1px 8px; font-style:normal; font-size:10px; font-weight:600; letter-spacing:.02em; text-transform:none; color:#F5D98A; border:1px solid rgba(245,217,138,.4); border-radius:99px; white-space:nowrap; }
-.hd-sub-head .hd-zonechip + small { margin-left:8px; }
 .hd-sel-top .hd-zonechip { margin-left:8px; margin-right:auto; }
 @media (prefers-reduced-motion: reduce) { .hd-zone, .hd-k-hang .hd-sway, .hd-pop .hd-sway, .hd-shake .hd-sway, .hd-ripple, .hd-spark { animation:none !important; } .hd-bounce { transition:none; } }
 `; (document.head || document.documentElement).appendChild(st);
