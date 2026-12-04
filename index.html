@@ -4637,7 +4637,11 @@
   <!-- Hub Decor Editor: hammer button, editing workspace + decor behind Hub messages (Hubs only; see festive/hub-decors.js). Must load after script.js. -->
   <script src="festive/hub-decors.js"></script>
 
+  <!-- Advent reward schedule/data: shared by advent-calendar.js (grants + reveal) and inventory.js (listing). Must load before both. -->
+  <script src="festive/advent-rewards.js"></script>
   <script src="festive/advent-calendar.js" onerror="window.toggleAdventCalendar=function(){alert('Advent Calendar could not load: festive/advent-calendar.js was not found. Put advent-calendar.js in the festive folder next to index.html and refresh.');};"></script>
+  <!-- Inventory: lists owned Advent/Quest rewards by category (see festive/inventory.js). Must load after advent-rewards.js. -->
+  <script src="festive/inventory.js" onerror="window.toggleInventory=function(){alert('Inventory could not load: festive/inventory.js was not found. Put inventory.js in the festive folder next to index.html and refresh.');};"></script>
   <!-- User Profile feature (self-contained module; see profile.js) -->
   <script type="module" src="profile.js"></script>
   <!-- Redesigned sidebar: icon rail + contextual panel (reorganises the existing sidebar; no duplicate navigation). Must load after script.js. -->

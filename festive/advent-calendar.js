@@ -1,5 +1,5 @@
 /* =========================================================================
-   advent-calendar.js — Nexora Winter Wonderland Advent Calendar (UI + animation only)
+   advent-calendar.js — Nexora Winter Wonderland Advent Calendar
    -------------------------------------------------------------------------
    Everything about the Advent Calendar lives in this one file:
      1. Day logic ... which door is "today" / locked / already opened (pure date math +
@@ -8,17 +8,19 @@
                        village strip and the 25-door grid — built once, on first open
      3. Interactions . entry handle, opening animation, door click → swing + sparkle,
                         close (button / Escape / backdrop), console preview helper
+     4. Rewards ..... grants the day's reward (festive/advent-rewards.js — load that file
+                       first), shows the "You got X!" reveal popup with a particle burst
+     5. Countdown .... time remaining until the next door unlocks, shown after a claim and
+                        whenever every currently-unlockable door has already been opened
    Styles live in style.css under "WINTER WONDERLAND ADVENT CALENDAR 2026". The falling
    snow reuses the existing .fm-flake markup/keyframes (style.css, Frosted Midnight section)
    so it matches the look of the rest of the app's snow exactly.
 
-   IMPORTANT — this is UI/animation only, by design:
-   Opening a door only plays an animation and remembers (locally, for this browser) that the
-   door was clicked — it does NOT grant, unlock, or store any reward, point, currency or
-   inventory data, and there is no placeholder reward content anywhere in this file.
-   onDoorOpened(day) below is the single, clearly-marked hook a future update should build
-   reward logic on top of; everything else here only has to keep that function's contract
-   (it's told which day was opened) and must not be touched for the calendar to keep working.
+   onDoorOpened(day) is called once, right after a door's opening animation finishes. It
+   grants that day's reward via window.NexoraRewards (see festive/advent-rewards.js) and
+   queues the reveal popup — the only reward/inventory logic this file has; what each
+   reward actually DOES (equipping a theme, a cursor, a message effect, …) is explicitly
+   out of scope for Week 1 and lives nowhere yet.
    ========================================================================= */
 (function () {
   'use strict';
@@ -54,17 +56,25 @@
   function saveOpened(set) {
     try { localStorage.setItem(OPENED_KEY, JSON.stringify([...set])); } catch (e) {}
   }
-  // ---- Future reward integration goes here. ----
   // Called once, right after a door's opening animation finishes, with the day number
-  // (1-25) that was just opened. It currently does nothing on purpose (see file header).
+  // (1-25) that was just opened. Grants the reward (idempotent — see
+  // NexoraRewards.grant) and, a beat later so it doesn't collide with the door's own
+  // swing animation, opens the reveal popup. If festive/advent-rewards.js didn't load
+  // for some reason, this safely does nothing beyond the door's own swing/sparkle.
   function onDoorOpened(day) {
-    // no reward / points / currency / inventory logic yet — intentionally empty
+    const rewards = window.NexoraRewards;
+    if (!rewards) return;
+    const reward = rewards.grant(day);
+    if (!reward) return; // no signed-in user, or (shouldn't happen) already granted
+    updateCountdown();
+    setTimeout(() => showReveal(day, reward), 520);
   }
 
   /* ---------------------------------------------------------------------
      2. BUILD (lazy — first call to open())
      --------------------------------------------------------------------- */
-  let root = null, introEl = null, gridEl = null, opened = null, lastFocus = null;
+  let root = null, introEl = null, gridEl = null, countdownEl = null, opened = null, lastFocus = null;
+  let revealRoot = null, countdownTimer = null;
 
   function snowHtml(count) {
     let h = '';
@@ -226,6 +236,8 @@
   }
   function doorHtml(day) {
     const pal = paletteFor(day);
+    // The reward only shows once a door is actually opened (refreshDoors fills this
+    // in) — kept blank here so a locked or not-yet-opened door gives nothing away.
     return `<button type="button" class="ac-door" data-day="${day}" aria-label="December ${day}">
       ${ornamentFor(day)}
       <span class="ac-today-tag hidden" aria-hidden="true">Today</span>
@@ -233,6 +245,7 @@
       <span class="ac-door-opening">
         <span class="ac-door-window" aria-hidden="true"></span>
         <span class="ac-door-leaf">${doorLeafSvg(day, pal)}</span>
+        <span class="ac-door-reward-icon" aria-hidden="true"></span>
       </span>
       <span class="ac-door-frost hidden" aria-hidden="true"></span>
     </button>`;
@@ -292,6 +305,14 @@
           <div class="ac-header">
             <h2 class="ac-title">Winter Wonderland Advent Calendar</h2>
             <p class="ac-subtitle">December 2026 · open a door each day</p>
+            <div class="ac-countdown hidden" id="ac-countdown" role="status" aria-live="polite">
+              <span class="ac-countdown-label"></span>
+              <span class="ac-countdown-clock" aria-hidden="true">
+                <span class="ac-cd-seg"><b data-cd="h">00</b><small>h</small></span>
+                <span class="ac-cd-seg"><b data-cd="m">00</b><small>m</small></span>
+                <span class="ac-cd-seg"><b data-cd="s">00</b><small>s</small></span>
+              </span>
+            </div>
           </div>
           <div class="ac-lights" aria-hidden="true">${lightsHtml(16)}</div>
           <div class="ac-garland" aria-hidden="true">${garlandHtml(13)}</div>
@@ -302,6 +323,7 @@
     document.body.appendChild(root);
     introEl = root.querySelector('.ac-intro');
     gridEl = root.querySelector('#advent-grid');
+    countdownEl = root.querySelector('#ac-countdown');
 
     root.addEventListener('click', (e) => {
       if (e.target === root || e.target.closest('[data-ac="close"]')) return close();
@@ -317,6 +339,7 @@
     if (!gridEl) return;
     const day = todayDay();
     opened = getOpened();
+    const rewards = window.NexoraRewards;
     gridEl.querySelectorAll('.ac-door').forEach((btn) => {
       const d = parseInt(btn.dataset.day, 10);
       const locked = day === 0 || d > day;
@@ -329,8 +352,15 @@
       btn.setAttribute('aria-disabled', String(locked));
       btn.querySelector('.ac-today-tag')?.classList.toggle('hidden', !isToday);
       btn.querySelector('.ac-door-frost')?.classList.toggle('hidden', !locked);
-      btn.setAttribute('aria-label', `December ${d}${locked ? ' — locked until this day' : isOpened ? ' — opened' : ''}`);
+      const iconEl = btn.querySelector('.ac-door-reward-icon');
+      if (iconEl) {
+        const reward = isOpened && rewards ? rewards.rewardForDay(d) : null;
+        iconEl.textContent = reward ? reward.icon : '';
+        const label = locked ? ' — locked until this day' : isOpened ? ` — opened, you got ${reward ? reward.name : 'a reward'}` : '';
+        btn.setAttribute('aria-label', `December ${d}${label}`);
+      }
     });
+    updateCountdown();
   }
 
   function sparkleBurst(door) {
@@ -347,6 +377,129 @@
     }
   }
 
+  /* ---------------------------------------------------------------------
+     4. COUNTDOWN — shown after a claim, and whenever every currently-
+        unlockable door has already been opened (section 3 of the spec).
+     --------------------------------------------------------------------- */
+  // Every unlockable door (1..todayDay(), capped at 25) already opened?
+  function allAvailableClaimed() {
+    const day = todayDay();
+    if (day === 0) return false;
+    const set = opened || getOpened();
+    for (let d = 1; d <= Math.min(day, TOTAL_DAYS); d++) if (!set.has(d)) return false;
+    return true;
+  }
+  function tickCountdown(target) {
+    clearInterval(countdownTimer);
+    const clockEl = countdownEl.querySelector('.ac-countdown-clock');
+    const paint = () => {
+      const ms = target - new Date();
+      if (ms <= 0) { clearInterval(countdownTimer); refreshDoors(); return; }
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+      const set = (k, v) => { const el = clockEl.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = String(v).padStart(2, '0'); };
+      set('h', h); set('m', m); set('s', s);
+    };
+    paint();
+    countdownTimer = setInterval(paint, 1000);
+  }
+  // Shows/hides and (re)starts the countdown banner based on current state. Safe to call
+  // often (refreshDoors, after a claim, on open/close) — it's cheap and idempotent.
+  function updateCountdown() {
+    if (!countdownEl) return;
+    const day = todayDay();
+    const label = countdownEl.querySelector('.ac-countdown-label');
+    const clockEl = countdownEl.querySelector('.ac-countdown-clock');
+    const finished = day >= TOTAL_DAYS && (opened || getOpened()).has(TOTAL_DAYS);
+    const show = day > 0 && (finished || allAvailableClaimed());
+    countdownEl.classList.toggle('hidden', !show);
+    if (!show) { clearInterval(countdownTimer); return; }
+    if (finished) {
+      clearInterval(countdownTimer);
+      label.textContent = 'All 25 doors opened — see you next December! 🎄';
+      clockEl.classList.add('hidden');
+      return;
+    }
+    clockEl.classList.remove('hidden');
+    label.textContent = "Today's reward is claimed — next door unlocks in";
+    const now = new Date();
+    tickCountdown(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0));
+  }
+
+  /* ---------------------------------------------------------------------
+     5. REWARD REVEAL — "You got [Reward]!" popup with a short particle burst.
+        Built lazily (like the main overlay) the first time a door is opened.
+     --------------------------------------------------------------------- */
+  function buildReveal() {
+    if (revealRoot) return;
+    revealRoot = document.createElement('div');
+    revealRoot.id = 'advent-reveal';
+    revealRoot.className = 'modal ac-reveal-modal hidden';
+    revealRoot.setAttribute('role', 'dialog');
+    revealRoot.setAttribute('aria-modal', 'true');
+    revealRoot.innerHTML = `
+      <div class="ac-reveal-card" role="document">
+        <div class="ac-reveal-burst" aria-hidden="true"></div>
+        <div class="ac-reveal-icon" aria-hidden="true"></div>
+        <h3 class="ac-reveal-headline"></h3>
+        <div class="ac-reveal-meta">
+          <span class="ac-reveal-itemname"></span>
+          <span class="ac-reveal-category"></span>
+        </div>
+        <p class="ac-reveal-desc"></p>
+        <button type="button" class="ac-reveal-confirm" data-ac-reveal="confirm">Nice!</button>
+      </div>`;
+    document.body.appendChild(revealRoot);
+    revealRoot.addEventListener('click', (e) => {
+      if (e.target === revealRoot || e.target.closest('[data-ac-reveal="confirm"]')) hideReveal();
+    });
+  }
+  // A short burst of snow/star glyphs from the center of the card — one of
+  // "sparkles, snowflakes or Christmas stars" per the spec. Single burst, no loop.
+  function revealParticles(container) {
+    if (reduceMq.matches || !container) return;
+    const GLYPHS = ['❄', '✦', '✧', '❅', '⭐'];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('span');
+      s.className = 'ac-reveal-particle';
+      s.textContent = GLYPHS[Math.floor(rnd(0, GLYPHS.length))];
+      const angle = rnd(0, Math.PI * 2), dist = rnd(60, 150);
+      s.style.setProperty('--px', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      s.style.setProperty('--py', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+      s.style.setProperty('--prot', `${rnd(-180, 180).toFixed(0)}deg`);
+      s.style.animationDelay = `${rnd(0, .15).toFixed(2)}s`;
+      container.appendChild(s);
+      setTimeout(() => s.remove(), 1300);
+    }
+  }
+  function onRevealKeydown(e) { if (e.key === 'Escape') hideReveal(); }
+  function showReveal(day, reward) {
+    buildReveal();
+    const cats = (window.NexoraRewards && window.NexoraRewards.CATEGORIES) || {};
+    const cat = cats[reward.category] || { label: reward.category, icon: '' };
+    revealRoot.querySelector('.ac-reveal-icon').textContent = reward.icon || '🎁';
+    revealRoot.querySelector('.ac-reveal-headline').textContent = `You got ${reward.name}!`;
+    revealRoot.querySelector('.ac-reveal-itemname').textContent = reward.name;
+    revealRoot.querySelector('.ac-reveal-category').textContent = `${cat.icon ? cat.icon + ' ' : ''}${cat.label}`;
+    revealRoot.querySelector('.ac-reveal-desc').textContent = reward.desc || '';
+    revealRoot.classList.toggle('is-grand', !!reward.grand);
+    revealRoot.classList.remove('hidden');
+    const card = revealRoot.querySelector('.ac-reveal-card');
+    card.classList.remove('is-in');
+    void card.offsetWidth; // force reflow so the entrance animation replays every time
+    card.classList.add('is-in');
+    revealParticles(revealRoot.querySelector('.ac-reveal-burst'));
+    document.addEventListener('keydown', onRevealKeydown);
+    setTimeout(() => revealRoot.querySelector('.ac-reveal-confirm')?.focus({ preventScroll: true }), 60);
+  }
+  function hideReveal() {
+    if (!revealRoot) return;
+    revealRoot.classList.add('hidden');
+    document.removeEventListener('keydown', onRevealKeydown);
+    updateCountdown();
+    root && root.querySelector('.ac-close-btn')?.focus({ preventScroll: true });
+  }
+
   function handleDoorClick(door) {
     if (door.classList.contains('is-locked') || door.disabled) return;
     const day = parseInt(door.dataset.day, 10);
@@ -354,7 +507,12 @@
       opened.add(day); saveOpened(opened);
       door.classList.add('is-opening');
       sparkleBurst(door);
-      setTimeout(() => { door.classList.remove('is-opening'); door.classList.add('is-opened'); }, 560);
+      setTimeout(() => {
+        door.classList.remove('is-opening'); door.classList.add('is-opened');
+        const reward = window.NexoraRewards && window.NexoraRewards.rewardForDay(day);
+        const iconEl = door.querySelector('.ac-door-reward-icon');
+        if (iconEl && reward) iconEl.textContent = reward.icon;
+      }, 560);
       onDoorOpened(day);
     }
   }
@@ -389,6 +547,7 @@
     root.classList.add('hidden');
     document.getElementById('sb-advent-nav')?.setAttribute('aria-expanded', 'false');
     document.removeEventListener('keydown', onKeydown);
+    clearInterval(countdownTimer); // no point ticking a clock nobody can see
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
   }
 
