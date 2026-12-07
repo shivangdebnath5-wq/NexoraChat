@@ -372,12 +372,17 @@ import { getFirestore, doc, getDoc, updateDoc, serverTimestamp } from "https://w
     const interests = remote ? remote.interests : (Array.isArray(local.interests) ? local.interests : []);
     const hubs = sharedHubsFor(username, isMe);
     const frame = typeof local.frame === 'string' ? local.frame : '';
+    // equippedTitleId: the reward id of whichever Title (if any) this user has equipped from the
+    // Inventory (festive/equipment.js) — a profile field, not a chat one, since Titles' only
+    // destination per spec is the profile username heading.
+    const equippedTitleId = typeof local.title === 'string' ? local.title : '';
     return {
       username, isMe, loading: !!loading,
       known: !!(remote || localUser(username) || isMe),
       avatar: local.pfp || (remote && remote.photoURL) || defaultAvatar(),
       banner: local.banner || (remote && remote.bannerURL) || '',
       frame: /^[\w-]*$/.test(frame) ? frame : '',
+      equippedTitleId: /^[\w-]*$/.test(equippedTitleId) ? equippedTitleId : '',
       profileName: (remote && remote.profileName) || local.profileName || '',
       bio: (remote && remote.bio) || local.bio || '',
       interests,
@@ -558,12 +563,13 @@ import { getFirestore, doc, getDoc, updateDoc, serverTimestamp } from "https://w
       <div class="profile-banner${m.banner ? ' has-custom-banner' : ''}"${m.banner ? ` style="background-image:url('${esc(m.banner)}');background-size:cover;background-position:center;background-repeat:no-repeat;"` : ''}>${m.isMe && !m.loading ? '<button type="button" class="profile-banner-edit" id="profile-banner-edit-btn" title="Change banner" aria-label="Change profile banner">✎</button>' : ''}</div>
       <div class="profile-head">
         <div class="profile-avatar-wrap">
-          <img class="avatar-large profile-avatar ${esc(m.frame)}" src="${esc(m.avatar)}" alt="${esc(m.username)}'s profile photo">
+          <img class="avatar-large profile-avatar ${esc(window.NexoraEquip ? window.NexoraEquip.avatarClassesFor(m.username) : m.frame)}" src="${esc(m.avatar)}" alt="${esc(m.username)}'s profile photo">
           ${m.status.visible ? '<span id="profile-status-badge" class="status-badge"></span>' : ''}
           ${m.isMe && !m.loading ? '<button type="button" class="profile-avatar-edit" id="profile-photo-btn" title="Change photo" aria-label="Change profile photo">✎</button>' : ''}
         </div>
         <div class="profile-ident">
           <h2 class="profile-name" tabindex="-1">${esc(title)}</h2>
+          ${window.NexoraEquip ? window.NexoraEquip.titleBadgeHTML(m.username) : ''}
           <div class="profile-handle">${m.profileName ? '<span class="profile-at">@' + esc(m.username) + '</span>' : ''}${badge}${m.known ? statusRow : ''}</div>
         </div>
         <div class="profile-actions">${actionsHTML(m)}</div>

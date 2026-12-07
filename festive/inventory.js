@@ -1,20 +1,20 @@
 /* =========================================================================
-   inventory.js — Nexora Inventory (Week 1: basic interface)
+   inventory.js — Nexora Inventory (Week 1 interface + Week 2 equip/unequip)
    -------------------------------------------------------------------------
    Shows what the signed-in user owns — right now that's almost entirely
    Advent Calendar rewards (festive/advent-rewards.js), read via its
    ownedByCategory() helper, which itself reads the app's EXISTING
    getQuestProfile().inventory array (script.js). No new data store.
 
-   Scope (Week 1): category navigation across the 9 given categories,
-   reward cards (icon/name/category/description), owned + empty states,
-   and a visual "equipped" indicator that is prepared but inert — nothing
-   can actually be equipped yet, so it never lights up this week. Equip/
-   unequip, and anything a reward actually DOES (apply a theme, change the
-   cursor, add a message effect, place a Hub decoration, …), is explicitly
-   out of scope and left for a later week.
+   Week 2: every card whose reward has an equip slot (festive/equipment.js's
+   EQUIP_META) gets a real Equip/Unequip button. Categories with no equip
+   slot yet (Collectibles) stay display-only, with a small note instead of
+   a button — equipping those isn't supported anywhere in Nexora yet.
+   Seasonal Decorations needs one extra thing a normal card doesn't: WHICH
+   Hub to equip into, since a decoration lives on a Hub, not on the user —
+   see the Hub selector built into that category's body.
 
-   Load this file AFTER festive/advent-rewards.js.
+   Load this file AFTER festive/advent-rewards.js and festive/equipment.js.
    ========================================================================= */
 (function () {
   'use strict';
@@ -27,9 +27,10 @@
   const EMPTY_SVG = svg('<rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M3.5 11h17"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/>');
 
   let root = null, navEl = null, bodyEl = null, headEl = null, lastFocus = null;
-  let activeCategory = null;
+  let activeCategory = null, selectedHubId = null;
 
   function rewards() { return window.NexoraRewards || null; }
+  function equip() { return window.NexoraEquip || null; }
 
   /* ---------------------------------------------------------------------
      BUILD — lazily construct the overlay once, on first open()
@@ -62,8 +63,21 @@
 
     root.addEventListener('click', (e) => {
       if (e.target === root || e.target.closest('[data-inv="close"]')) return close();
-      const catBtn = e.target.closest('.inv-cat'); if (catBtn) setActive(catBtn.dataset.cat);
+      const catBtn = e.target.closest('.inv-cat'); if (catBtn) return setActive(catBtn.dataset.cat);
+      const equipBtn = e.target.closest('[data-inv-equip]'); if (equipBtn) return onEquipClick(equipBtn);
     });
+    root.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'inv-hub-select') { selectedHubId = e.target.value || null; render(); }
+    });
+  }
+
+  function onEquipClick(btn) {
+    const E = equip(); if (!E) return;
+    const id = btn.dataset.invEquip;
+    const ctx = btn.dataset.invHub ? { hubId: btn.dataset.invHub } : undefined;
+    const already = E.isEquipped(id, ctx);
+    if (already) E.unequip(id, ctx); else E.equip(id, ctx);
+    render();
   }
 
   /* ---------------------------------------------------------------------
@@ -103,19 +117,49 @@
         `<p class="inv-empty-hint">Open Advent Calendar doors to find some.</p></div>`;
       return;
     }
-    bodyEl.innerHTML = `<div class="inv-grid">` + items.map((item) => cardHtml(item, cat)).join('') + `</div>`;
+
+    // Seasonal Decorations equip onto a specific Hub, so this category alone gets a Hub
+    // picker above its cards. Everything else equips onto the user directly, no picker needed.
+    let hubRowHtml = '';
+    let ctx; // undefined unless this category needs a Hub target
+    if (activeCategory === 'decor') {
+      const E = equip();
+      const hubs = E ? E.manageableHubs() : [];
+      if (!hubs.length) {
+        hubRowHtml = `<p class="inv-hub-note">You need to own or manage a Hub before you can equip a decoration into it.</p>`;
+      } else {
+        if (!selectedHubId || !hubs.some((h) => h.id === selectedHubId)) selectedHubId = hubs[0].id;
+        hubRowHtml = `<div class="inv-hub-select-row"><label for="inv-hub-select">Decorate:</label>` +
+          `<select id="inv-hub-select">${hubs.map((h) => `<option value="${h.id}"${h.id === selectedHubId ? ' selected' : ''}>${esc(h.name)}</option>`).join('')}</select></div>`;
+        ctx = { hubId: selectedHubId };
+      }
+    }
+
+    bodyEl.innerHTML = hubRowHtml + `<div class="inv-grid">` + items.map((item) => cardHtml(item, cat, ctx)).join('') + `</div>`;
   }
 
-  // Equip indicator is prepared (markup + CSS) but intentionally always
-  // off this week — there's no equip/unequip logic yet to turn it on.
-  function cardHtml(item, cat) {
-    const isEquipped = false;
-    return `<div class="inv-card${isEquipped ? ' is-equipped' : ''}" data-day="${item.day}">` +
+  function cardHtml(item, cat, ctx) {
+    const E = equip();
+    const meta = E ? E.meta(item.id) : null;
+    const equipped = meta ? E.isEquipped(item.id, ctx) : false;
+    let actionsHtml;
+    if (!meta) {
+      // Collectibles (and anything else with no equip slot yet): display only.
+      actionsHtml = `<div class="inv-card-actions"><span class="inv-card-note">Display only</span></div>`;
+    } else if ((meta.kind === 'hub-background' || meta.kind === 'hub-ambient') && !ctx) {
+      actionsHtml = `<div class="inv-card-actions"><button type="button" class="inv-equip-btn" disabled>No Hub available</button></div>`;
+    } else {
+      const label = meta.kind === 'reaction' ? (equipped ? 'Disable' : 'Enable') : (equipped ? 'Unequip' : 'Equip');
+      const hubAttr = ctx ? ` data-inv-hub="${esc(ctx.hubId)}"` : '';
+      actionsHtml = `<div class="inv-card-actions"><button type="button" class="inv-equip-btn${equipped ? ' is-on' : ''}" data-inv-equip="${esc(item.id)}"${hubAttr}>${label}</button></div>`;
+    }
+    return `<div class="inv-card${equipped ? ' is-equipped' : ''}" data-day="${item.day}">` +
       `<div class="inv-card-icon">${item.icon}</div>` +
       `<span class="inv-card-equipped-badge" title="Equipped" aria-hidden="true">&#10003;</span>` +
       `<div class="inv-card-name">${esc(item.name)}</div>` +
       `<div class="inv-card-category">${esc(cat.label)}</div>` +
       `<p class="inv-card-desc">${esc(item.desc || '')}</p>` +
+      actionsHtml +
       `</div>`;
   }
 

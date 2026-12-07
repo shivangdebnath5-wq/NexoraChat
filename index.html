@@ -96,6 +96,11 @@
        separate theme — only the variable values change, every rule above still applies. */
     [data-theme="frosted-midnight"][data-fm-xmas="1"] { --bg-main:#123D2B; --bg-card:#163826; --bg-sidebar:#0F2E20; --text-main:#F4F1E8; --text-muted:#CFC9B8; --border:#3A5A47; --primary:#D9B66F; --primary-hover:#E8CE93; --msg-sent:#A82832; --msg-sent-text:#F4F1E8; --msg-received:#205B40; --msg-received-text:#F4F1E8; --input-bg:#0F2E20; --shadow:rgba(5,15,10,.75); --frost-hover:#1C4731; --frost-active:#2B6B49; --frost-heading:#D9B66F; --frost-gold:#D9B66F; --frost-notify:#A82832; --frost-gradient:linear-gradient(135deg,#163826 0%,#205B40 50%,#651E2B 100%); }
     [data-theme="halloween"] { --bg-main:#35221D; --bg-card:#3F2A23; --bg-sidebar:#35221D; --text-main:#FFF2DE; --text-muted:#D99A46; --border:#6B4330; --primary:#C56B2D; --primary-hover:#D99A46; --msg-sent:#71351F; --msg-sent-text:#FFF2DE; --msg-received:#493128; --msg-received-text:#FFF2DE; --input-bg:#493128; --shadow:rgba(18,8,4,.62); --halloween-gradient:linear-gradient(110deg,#71351F 0%,#9B451F 28%,#C56B2D 54%,#D99A46 78%,#35221D 100%); }
+    /* Advent Calendar reward themes (Week 2 equip integration) — only selectable once owned, see THEMES'
+       `reward` field + renderThemeSelector()'s gating below. */
+    [data-theme="gingerbread-dreams"] { --bg-main:#3B2415; --bg-card:#4A2E1A; --bg-sidebar:#2E1B0E; --text-main:#FFF3DC; --text-muted:#D8B48A; --border:#6B4226; --primary:#E8C77E; --primary-hover:#F4DCA0; --msg-sent:#C2703C; --msg-sent-text:#FFF3DC; --msg-received:#4A2E1A; --msg-received-text:#FFF3DC; --input-bg:#2E1B0E; --shadow:rgba(20,10,5,.55); }
+    [data-theme="peppermint-wonderland"] { --bg-main:#FDF3F2; --bg-card:#FFFFFF; --bg-sidebar:#FBE7E6; --text-main:#3A0E12; --text-muted:#8C4A50; --border:#F2B8BC; --primary:#D1283B; --primary-hover:#E8495A; --msg-sent:#D1283B; --msg-sent-text:#FFF8F7; --msg-received:#FFFFFF; --msg-received-text:#3A0E12; --input-bg:#FFFFFF; --shadow:rgba(120,20,30,.18); }
+    [data-theme="midnight-noel"] { --bg-main:#0B1026; --bg-card:#121A3A; --bg-sidebar:#080C1C; --text-main:#EAF0FF; --text-muted:#93A1C9; --border:#27316B; --primary:#E3C675; --primary-hover:#F2DA98; --msg-sent:#E3C675; --msg-sent-text:#0B1026; --msg-received:#121A3A; --msg-received-text:#EAF0FF; --input-bg:#080C1C; --shadow:rgba(3,6,18,.65); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
     body { background-color: var(--bg-main); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
@@ -2232,7 +2237,12 @@
       { id: 'moonlight-sparkle', name: 'Moonlight Sparkle', colors: ['#210635', '#7B337E', '#6667AB'] },
       { id: 'durga-puja', name: 'Durga Puja', special: true, colors: ['#171719', '#FFF8E7', '#D6A84B'] },
       { id: 'halloween', name: 'Halloween', special: true, colors: ['#71351F', '#35221D', '#D99A46'] },
-      { id: 'frosted-midnight', name: 'Winter Wonderland – Frosted Midnight', special: true, colors: ['#101B2D', '#17263A', '#8DDCF2'] }
+      { id: 'frosted-midnight', name: 'Winter Wonderland – Frosted Midnight', special: true, colors: ['#101B2D', '#17263A', '#8DDCF2'] },
+      // Advent Calendar reward themes — `reward` names the inventory id that must be owned (see
+      // festive/advent-rewards.js) before this tile is selectable; see tileHTML()'s gating below.
+      { id: 'gingerbread-dreams', name: 'Gingerbread Dreams', special: true, reward: 'theme-gingerbread-dreams', colors: ['#2E1B0E', '#3B2415', '#E8C77E'] },
+      { id: 'peppermint-wonderland', name: 'Peppermint Wonderland', special: true, reward: 'theme-peppermint-wonderland', colors: ['#FBE7E6', '#FFFFFF', '#D1283B'] },
+      { id: 'midnight-noel', name: 'Midnight Noel', special: true, reward: 'theme-midnight-noel', colors: ['#080C1C', '#121A3A', '#E3C675'] }
     ];
 
     function renderThemeSelector() {
@@ -2243,7 +2253,13 @@
         const TREE_ICON = '<svg viewBox="0 0 24 24"><path d="M12 1l3 5h-2l3 5h-2l4 6H4l4-6H6l3-5H7z" fill="#4FAE7B"/><rect x="11" y="17" width="2" height="4" fill="#C9A85E"/><circle cx="10" cy="12" r="1" fill="#E5534B"/><circle cx="14" cy="15" r="1" fill="#E9C77E"/></svg>';
         const badge = theme.special ? '<span class="theme-limited-glint-badge" aria-hidden="true">' + (theme.icon === 'tree' ? TREE_ICON : '<svg viewBox="0 0 24 24"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>') + '</span>' : '';
         const tileBadge = badge; // sits on the tile's top-right corner (badge is '' for every other theme)
-        return `<button type="button" class="theme-preview${theme.id === selectedTheme ? ' selected' : ''}" data-theme-preview="${theme.id}" role="radio" aria-checked="${theme.id === selectedTheme}" onclick="changeTheme('${theme.id}')" title="${theme.name}"><span class="theme-preview-art"><span class="theme-preview-swatch" style="--theme-a:${theme.colors[0]};--theme-b:${theme.colors[1]};--theme-c:${theme.colors[2]}"><i></i><b></b></span></span>${tileBadge}<span>${theme.name}</span></button>`;
+        // Advent Calendar reward themes stay locked (no onclick) until NexoraRewards confirms ownership —
+        // keeps Settings' own theme grid from letting anyone select one for free.
+        const locked = theme.reward && !(window.NexoraRewards && window.NexoraRewards.isOwned(theme.reward));
+        const lockBadge = locked ? '<span class="theme-locked-badge" aria-hidden="true">🔒</span>' : '';
+        const onclick = locked ? '' : ` onclick="changeTheme('${theme.id}')"`;
+        const title = locked ? `${theme.name} — open an Advent Calendar door to unlock` : theme.name;
+        return `<button type="button" class="theme-preview${theme.id === selectedTheme ? ' selected' : ''}${locked ? ' is-locked' : ''}" data-theme-preview="${theme.id}" role="radio" aria-checked="${theme.id === selectedTheme}"${onclick} ${locked ? 'disabled' : ''} title="${title}"><span class="theme-preview-art"><span class="theme-preview-swatch" style="--theme-a:${theme.colors[0]};--theme-b:${theme.colors[1]};--theme-c:${theme.colors[2]}"><i></i><b></b></span></span>${tileBadge}${lockBadge}<span>${theme.name}</span></button>`;
       };
       // Regular themes first, then the "Special" (limited-time) section.
       grid.innerHTML = THEMES.filter(t => !t.special).map(tileHTML).join('')
@@ -3459,7 +3475,11 @@
 
       const popoverReactions = document.createElement('div');
       popoverReactions.className = 'popover-reactions';
-      ['👍', '❤️', '😂', '🔥', '🎉'].forEach(emoji => {
+      // Base 5 reactions, plus any Custom Reaction rewards the user has equipped from the
+      // Inventory (festive/equipment.js) — reactToMsg() already stores/renders any emoji string,
+      // so an equipped custom reaction is just appended to this same list.
+      const customEmoji = (window.NexoraEquip ? window.NexoraEquip.enabledReactionEmoji() : []);
+      ['👍', '❤️', '😂', '🔥', '🎉', ...customEmoji].forEach(emoji => {
         const span = document.createElement('span');
         span.innerText = emoji;
         span.onclick = (e) => { e.stopPropagation(); reactToMsg(msgId, emoji); };
@@ -3903,7 +3923,11 @@
 
         const pfpUrl = (users[m.sender] && users[m.sender].pfp) ? users[m.sender].pfp : DEFAULT_AVATAR;
         const frameClass = (users[m.sender] && users[m.sender].frame) ? users[m.sender].frame : '';
-        const avatarImg = `<img class="avatar ${frameClass}" src="${pfpUrl}" style="width:26px; height:26px;">`;
+        // avatarClassesFor() adds the frame (same as frameClass above) plus any equipped Avatar
+        // Effect reward (festive/equipment.js) — kept as a separate call rather than replacing
+        // frameClass so this still works unchanged if equipment.js hasn't loaded.
+        const avatarClasses = window.NexoraEquip ? window.NexoraEquip.avatarClassesFor(m.sender) : frameClass;
+        const avatarImg = `<img class="avatar ${avatarClasses}" src="${pfpUrl}" style="width:26px; height:26px;">`;
 
         let attachmentHTML = '';
         if (m.attachment) {
@@ -3917,8 +3941,9 @@
           }
         }
 
+        const msgfxClass = window.NexoraEquip ? window.NexoraEquip.msgfxClassFor(m.sender) : '';
         const msgDiv = document.createElement('div');
-        msgDiv.className = `message ${isSent ? 'sent' : 'received'}${(typeof isStickerAttachment === 'function' && isStickerAttachment(m.attachment) && !m.text) ? ' sticker-only' : ''}`;
+        msgDiv.className = `message ${isSent ? 'sent' : 'received'}${(typeof isStickerAttachment === 'function' && isStickerAttachment(m.attachment) && !m.text) ? ' sticker-only' : ''}${msgfxClass ? ' ' + msgfxClass : ''}`;
         msgDiv.onclick = (e) => toggleMsgPopover(e, m.id);
 
         const locationCard = locationCardHTML(m.text);
@@ -4639,6 +4664,9 @@
 
   <!-- Advent reward schedule/data: shared by advent-calendar.js (grants + reveal) and inventory.js (listing). Must load before both. -->
   <script src="festive/advent-rewards.js"></script>
+  <!-- Week 2: functional equip/unequip for Advent rewards. Must load after advent-rewards.js
+       and after script.js (changeProfileFrame/changeTheme/DB/loadApp), before inventory.js. -->
+  <script src="festive/equipment.js"></script>
   <script src="festive/advent-calendar.js" onerror="window.toggleAdventCalendar=function(){alert('Advent Calendar could not load: festive/advent-calendar.js was not found. Put advent-calendar.js in the festive folder next to index.html and refresh.');};"></script>
   <!-- Inventory: lists owned Advent/Quest rewards by category (see festive/inventory.js). Must load after advent-rewards.js. -->
   <script src="festive/inventory.js" onerror="window.toggleInventory=function(){alert('Inventory could not load: festive/inventory.js was not found. Put inventory.js in the festive folder next to index.html and refresh.');};"></script>

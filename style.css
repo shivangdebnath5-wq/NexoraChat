@@ -413,17 +413,19 @@
 .theme-preview { width:100%; min-width:0; min-height:64px; margin:0; padding:8px; justify-content:flex-start; gap:8px; color:var(--text-main); background:var(--input-bg); border:1px solid var(--border); border-radius:12px; font-size:12px; font-weight:650; text-align:left; box-shadow:none; }
 .theme-preview:hover { color:var(--text-main); background:color-mix(in srgb,var(--primary) 9%,var(--input-bg)); border-color:color-mix(in srgb,var(--primary) 58%,var(--border)); }
 .theme-preview.selected { color:var(--text-main); border-color:var(--primary); box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 23%,transparent); }
-.theme-preview[data-theme-preview="durga-puja"], .theme-preview[data-theme-preview="halloween"] { position:relative; }
+.theme-preview[data-theme-preview="durga-puja"], .theme-preview[data-theme-preview="halloween"], .theme-preview[data-theme-preview="gingerbread-dreams"], .theme-preview[data-theme-preview="peppermint-wonderland"], .theme-preview[data-theme-preview="midnight-noel"] { position:relative; }
 .theme-preview-art { position:static; display:block; flex:0 0 34px; width:34px; height:34px; }
 .theme-preview-swatch { position:relative; display:block; width:34px; height:34px; overflow:hidden; border:1px solid rgba(255,255,255,.2); border-radius:10px; background:linear-gradient(145deg,var(--theme-a) 0 48%,var(--theme-b) 48%); box-shadow:inset 0 1px rgba(255,255,255,.16); }
 .theme-preview-swatch i { position:absolute; right:4px; bottom:5px; width:15px; height:7px; border-radius:5px; background:var(--theme-c); box-shadow:0 0 7px var(--theme-c); }
 .theme-preview-swatch b { position:absolute; top:5px; left:5px; width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.8); }
 .theme-preview[data-theme-preview="halloween"] .theme-preview-swatch { background:linear-gradient(110deg,#71351F 0%,#9B451F 28%,#C56B2D 54%,#D99A46 78%,#35221D 100%); }
-.theme-preview[data-theme-preview="durga-puja"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="halloween"] .theme-limited-glint-badge { position:absolute; z-index:2; top:8px; right:8px; width:22px; height:22px; margin:0; display:grid; place-items:center; border:1px solid rgba(253,216,53,.46); border-radius:50%; background:rgba(23,23,25,.78); box-shadow:0 0 8px rgba(253,216,53,.3); transform-origin:center; animation:limitedThemeBadgePulse 2.8s ease-in-out infinite; }
+.theme-preview[data-theme-preview="durga-puja"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="halloween"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="gingerbread-dreams"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="peppermint-wonderland"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="midnight-noel"] .theme-limited-glint-badge { position:absolute; z-index:2; top:8px; right:8px; width:22px; height:22px; margin:0; display:grid; place-items:center; border:1px solid rgba(253,216,53,.46); border-radius:50%; background:rgba(23,23,25,.78); box-shadow:0 0 8px rgba(253,216,53,.3); transform-origin:center; animation:limitedThemeBadgePulse 2.8s ease-in-out infinite; }
+.theme-preview.is-locked { opacity:.62; cursor:not-allowed; }
+.theme-locked-badge { position:absolute; z-index:3; bottom:6px; right:6px; font-size:12px; filter:drop-shadow(0 0 2px rgba(0,0,0,.6)); }
 .theme-limited-glint-badge svg { display:block; width:12px; height:12px; fill:#FDD835; filter:drop-shadow(0 0 2px rgba(253,216,53,.8)); }
 .theme-preview[data-theme-preview="halloween"] .theme-limited-glint-badge { border-color:rgba(217,154,70,.5); box-shadow:0 0 8px rgba(217,154,70,.3); }
 .theme-preview[data-theme-preview="halloween"] .theme-limited-glint-badge svg { fill:#D99A46; filter:drop-shadow(0 0 2px rgba(217,154,70,.8)); }
-@media (max-width:720px) { .theme-preview[data-theme-preview="durga-puja"] .theme-preview-art, .theme-preview[data-theme-preview="halloween"] .theme-preview-art { position:relative; }.theme-preview[data-theme-preview="durga-puja"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="halloween"] .theme-limited-glint-badge { top:2px; right:2px; width:16px; height:16px; }.theme-limited-glint-badge svg { width:9px; height:9px; } }
+@media (max-width:720px) { .theme-preview[data-theme-preview="durga-puja"] .theme-preview-art, .theme-preview[data-theme-preview="halloween"] .theme-preview-art, .theme-preview[data-theme-preview="gingerbread-dreams"] .theme-preview-art, .theme-preview[data-theme-preview="peppermint-wonderland"] .theme-preview-art, .theme-preview[data-theme-preview="midnight-noel"] .theme-preview-art { position:relative; }.theme-preview[data-theme-preview="durga-puja"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="halloween"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="gingerbread-dreams"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="peppermint-wonderland"] .theme-limited-glint-badge, .theme-preview[data-theme-preview="midnight-noel"] .theme-limited-glint-badge { top:2px; right:2px; width:16px; height:16px; }.theme-limited-glint-badge svg { width:9px; height:9px; } }
 @media (prefers-reduced-motion:reduce) { .theme-limited-glint-badge { animation:none; } }
 @keyframes limitedThemeBadgePulse { 0%,100% { transform:scale(1); box-shadow:0 0 7px rgba(217,154,70,.18); } 50% { transform:scale(1.07); box-shadow:0 0 10px rgba(217,154,70,.34); } }
 
@@ -869,6 +871,17 @@ html[data-theme="moonlight-sparkle"] .card:hover { box-shadow:0 18px 55px rgba(1
 .profile-ident { min-width:0; padding:54px 0 6px; text-align:left; }   /* 54px = sits below the banner, beside the avatar */
 .profile-name { margin:0; text-align:left; font-size:22px; line-height:1.2; word-break:break-word; outline:none; }
 .profile-handle { min-height:20px; margin-top:2px; color:var(--text-muted); font-size:14px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+/* Equipped Title (Week 2 equip integration, festive/equipment.js) — a distinct, smaller subheading
+   below the username; the username itself keeps its own plain styling, untouched. --et-* custom
+   properties are set inline per title (see TITLE_PALETTES in equipment.js). */
+.equipped-title { margin:1px 0 0; font-size:13.5px; font-weight:700; letter-spacing:.01em; display:inline-flex; align-items:center; gap:5px; width:fit-content;
+  background:linear-gradient(90deg, var(--et-a), var(--et-b), var(--et-c), var(--et-b), var(--et-a)); background-size:220% auto;
+  -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 12px var(--et-glow);
+  animation:equippedTitleShimmer 4s linear infinite, equippedTitleIn .4s ease both; }
+@keyframes equippedTitleShimmer { to { background-position:-220% center; } }
+@keyframes equippedTitleIn { from { opacity:0; transform:translateY(-3px); } to { opacity:1; transform:none; } }
+@media (max-width:720px) { .equipped-title { margin-left:auto; margin-right:auto; } }
+@media (prefers-reduced-motion: reduce) { .equipped-title { animation:equippedTitleIn .3s ease both; } }
 .profile-badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.02em; padding:2px 9px; border-radius:999px; background:var(--input-bg); border:1px solid var(--border); color:var(--text-main); }
 .profile-status { display:flex; align-items:center; gap:8px; margin-top:6px; font-size:13px; color:var(--text-muted); }
 .profile-status-dot { width:10px; height:10px; border-radius:50%; flex:0 0 auto; }
@@ -2129,3 +2142,58 @@ html[data-theme="frosted-midnight"][data-fm-xmas="1"] .sticker-pane { --st-accen
 }
 @media (prefers-reduced-motion: reduce) { .inv-card { transition:none; } }
 @media (max-width:640px) { .ac-countdown { margin-top:9px; padding:7px 12px; } .ac-countdown-label { font-size:11.5px; } }
+
+/* =========================================================================
+   WEEK 2 — functional equip/unequip (festive/equipment.js)
+   ========================================================================= */
+
+/* --- Cursors: a real custom desktop cursor, applied as a class on <body> --- */
+body.cursor-candy-cane, body.cursor-candy-cane * {
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCI+CiAgPGRlZnM+CiAgICA8cGF0dGVybiBpZD0iYyIgd2lkdGg9IjYiIGhlaWdodD0iNiIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IHdpZHRoPSI2IiBoZWlnaHQ9IjYiIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgPHJlY3Qgd2lkdGg9IjMiIGhlaWdodD0iNiIgZmlsbD0iI2QxMjgzYiIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KICA8cGF0aCBkPSJNOSAyNiBMOSAxMiBROSA0IDE3IDQgUTIzIDQgMjMgOSBRMjMgMTMgMTggMTMgUTE0IDEzIDE0IDEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYykiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkgMjYgTDkgMTIgUTkgNCAxNyA0IFEyMyA0IDIzIDkgUTIzIDEzIDE4IDEzIFExNCAxMyAxNCAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGMxMTIwIiBzdHJva2Utd2lkdGg9IjUuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjE4Ii8+Cjwvc3ZnPg==") 4 4, auto;
+}
+
+/* --- Message Effects: applied as a class on the .message bubble --- */
+.msgfx-starlight { position:relative; }
+.msgfx-starlight::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background-image:radial-gradient(circle,#fff 0 1px,transparent 1.4px), radial-gradient(circle,#fff 0 1px,transparent 1.4px), radial-gradient(circle,#fff 0 1px,transparent 1.4px);
+  background-size:26px 26px, 34px 34px, 20px 20px; background-position:8px 6px, 22px 20px, 4px 24px;
+  opacity:.5; animation:msgfxTwinkle 2.6s ease-in-out infinite alternate; }
+@keyframes msgfxTwinkle { from { opacity:.2; } to { opacity:.65; } }
+
+.msgfx-snowfall { position:relative; overflow:hidden; }
+.msgfx-snowfall::after { content:'❄ ❅ ❆ ❄ ❅'; position:absolute; left:0; right:0; top:-22px; text-align:justify; font-size:11px; line-height:1; color:rgba(255,255,255,.55);
+  pointer-events:none; animation:msgfxSnow 4.5s linear infinite; }
+@keyframes msgfxSnow { from { transform:translateY(-6px); opacity:0; } 15% { opacity:1; } to { transform:translateY(44px); opacity:0; } }
+
+.msgfx-candy-glow { box-shadow:0 0 0 1px rgba(209,40,59,.25), 0 0 14px 2px rgba(209,40,59,.22); animation:msgfxCandyPulse 2.8s ease-in-out infinite; }
+@keyframes msgfxCandyPulse { 0%,100% { box-shadow:0 0 0 1px rgba(209,40,59,.2), 0 0 10px 1px rgba(209,40,59,.16); } 50% { box-shadow:0 0 0 1px rgba(255,255,255,.3), 0 0 16px 3px rgba(209,40,59,.3); } }
+
+.msgfx-yuletide-spark { position:relative; }
+.msgfx-yuletide-spark::before { content:'✦'; position:absolute; top:-9px; right:10px; font-size:12px; color:#F4D98A; text-shadow:0 0 6px rgba(244,217,138,.8);
+  animation:msgfxSpark 2.2s ease-in-out infinite; pointer-events:none; }
+@keyframes msgfxSpark { 0%,100% { opacity:0; transform:scale(.5) rotate(0deg); } 50% { opacity:1; transform:scale(1.15) rotate(20deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .msgfx-starlight::after, .msgfx-snowfall::after, .msgfx-candy-glow, .msgfx-yuletide-spark::before { animation:none; }
+}
+
+/* --- Avatar Effects: generic wrap added around any img.avatarfx-* (any page), by
+   festive/equipment.js's MutationObserver — same "wrap, never replace" pattern as the
+   existing frame-ring wrap in script.js. --- */
+.avfx-wrap { position:relative; display:inline-block; line-height:0; }
+.avfx-orbit { position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; font-size:12px; line-height:14px; text-align:center;
+  pointer-events:none; animation:avfxOrbit 3.4s linear infinite; transform-origin:0 0; }
+@keyframes avfxOrbit { from { transform:rotate(0deg) translateX(22px) rotate(0deg); } to { transform:rotate(360deg) translateX(22px) rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .avfx-orbit { animation:none; left:auto; top:auto; right:-2px; bottom:-2px; margin:0; } }
+
+/* --- Inventory: Equip/Unequip controls added to .inv-card (Week 2) --- */
+.inv-card-actions { margin-top:4px; display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; }
+.inv-equip-btn { width:100%; padding:6px 10px; border:1px solid rgba(217,182,111,.4); border-radius:9px; background:rgba(217,182,111,.14); color:#F4E8C0;
+  font-size:11.5px; font-weight:700; cursor:pointer; transition:background .15s ease, border-color .15s ease; }
+.inv-equip-btn:hover { background:rgba(217,182,111,.26); border-color:rgba(217,182,111,.6); }
+.inv-equip-btn.is-on { background:#9BE29B; border-color:#9BE29B; color:#1C1100; }
+.inv-equip-btn:disabled { opacity:.45; cursor:not-allowed; }
+.inv-card-note { font-size:10.5px; color:#9a9583; }
+.inv-hub-select-row { grid-column:1/-1; margin-bottom:4px; display:flex; align-items:center; gap:8px; font-size:12px; color:#CFC9B8; }
+.inv-hub-select { padding:5px 8px; border-radius:8px; border:1px solid rgba(217,182,111,.3); background:rgba(0,0,0,.25); color:#F4F1E8; font-size:12px; }
+.inv-hub-note { grid-column:1/-1; font-size:12px; color:#CFC9B8; opacity:.85; }

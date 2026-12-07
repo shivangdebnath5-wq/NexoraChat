@@ -278,7 +278,13 @@
     { id: 'emerald-night', name: 'Emerald Night', css: 'radial-gradient(800px 520px at 10% 100%,rgba(52,211,153,.2),transparent 60%),linear-gradient(160deg,#0f4636,#061914)' },
     { id: 'marigold-dusk', name: 'Marigold Dusk', css: 'radial-gradient(900px 560px at 50% 110%,rgba(255,159,28,.38),transparent 62%),linear-gradient(170deg,#4a151b,#1f0812)', legacy: true },
     { id: 'rangoli-warm', name: 'Rangoli Warm', css: 'radial-gradient(700px 500px at 20% 20%,rgba(255,92,138,.26),transparent 60%),radial-gradient(700px 500px at 85% 90%,rgba(255,170,60,.26),transparent 60%),linear-gradient(160deg,#2a0f2e,#150a1c)', legacy: true },
-    { id: 'deep-space', name: 'Deep Space', css: 'radial-gradient(700px 480px at 70% 20%,rgba(120,90,255,.24),transparent 60%),linear-gradient(180deg,#0a0b1e,#020309)' }
+    { id: 'deep-space', name: 'Deep Space', css: 'radial-gradient(700px 480px at 70% 20%,rgba(120,90,255,.24),transparent 60%),linear-gradient(180deg,#0a0b1e,#020309)' },
+    // Granted by the Advent Calendar's "Everfrost Village — Hub Banner" reward (Dec 4). Equipped
+    // from the Inventory (festive/equipment.js), not the manual picker — `reward: true` keeps it
+    // out of panelHTML's grid for everyone else, same idea as `legacy` above but for the other
+    // direction (not retired, just not manually selectable by non-owners). Rendering itself needs
+    // no special-casing: renderBg() already reads any background's `.css` generically.
+    { id: 'everfrost-village', name: 'Everfrost Village', reward: true, css: 'radial-gradient(900px 540px at 50% 115%,rgba(141,220,242,.22),transparent 62%),radial-gradient(640px 420px at 85% 0%,rgba(244,217,138,.14),transparent 60%),linear-gradient(170deg,#0E2233 0%,#162B3C 55%,#0A1620 100%)' }
   ];
   const BANNERS = [
     { id: 'none', name: 'None' },
@@ -293,7 +299,10 @@
     { id: 'sparkle', name: 'Golden Shimmer', icon: '🌟', hint: 'Twinkling gold stars' },
     { id: 'glow', name: 'Warm Glow', icon: '🔆', hint: 'Soft breathing light' },
     { id: 'fireflies', name: 'Fireflies', icon: '🪲', hint: 'Slow wandering lights' },
-    { id: 'candle', name: 'Candlelight', icon: '🕯️', hint: 'Flickering glow from below' }
+    { id: 'candle', name: 'Candlelight', icon: '🕯️', hint: 'Flickering glow from below' },
+    // Granted by the "Holly Wreath — Decoration" reward (Dec 5); equipped from the Inventory, same
+    // `reward: true` convention as the background above.
+    { id: 'holly', name: 'Holly Sparkle', icon: '🎍', reward: true, hint: 'Red & green holly sparkle drifting through' }
   ];
   const PATTERNS = [
     { id: 'none', name: 'None' },
@@ -466,6 +475,7 @@
         else if (id === 'embers') { const n = small ? 12 : 20; for (let i = 0; i < n; i++) { const d = rnd(7, 14); h += `<i class="hd-ember" style="left:${rnd(2, 98).toFixed(1)}%;--s:${rnd(2, 4).toFixed(1)}px;--d:${d.toFixed(1)}s;--dl:-${rnd(0, d).toFixed(1)}s;--dx:${rnd(-40, 40).toFixed(0)}px"></i>`; } }
         else if (id === 'sparkle') { const n = small ? 14 : 24; for (let i = 0; i < n; i++) h += `<i class="hd-star" style="left:${rnd(2, 98).toFixed(1)}%;top:${rnd(3, 96).toFixed(1)}%;--s:${rnd(2, 4).toFixed(1)}px;--d:${rnd(2.2, 5).toFixed(1)}s;--dl:-${rnd(0, 5).toFixed(1)}s"></i>`; }
         else if (id === 'fireflies') { const n = small ? 7 : 12; for (let i = 0; i < n; i++) { const d = rnd(9, 18); h += `<i class="hd-firefly" style="left:${rnd(5, 95).toFixed(1)}%;top:${rnd(10, 92).toFixed(1)}%;--d:${d.toFixed(1)}s;--dl:-${rnd(0, d).toFixed(1)}s;--x:${rnd(-60, 60).toFixed(0)}px;--y:${rnd(-50, 50).toFixed(0)}px"></i>`; } }
+        else if (id === 'holly') { const n = small ? 10 : 18; for (let i = 0; i < n; i++) h += `<i class="hd-holly ${i % 2 ? 'hd-holly-berry' : 'hd-holly-leaf'}" style="left:${rnd(2, 98).toFixed(1)}%;top:${rnd(3, 96).toFixed(1)}%;--s:${rnd(3, 6).toFixed(1)}px;--d:${rnd(2.4, 5.2).toFixed(1)}s;--dl:-${rnd(0, 5).toFixed(1)}s"></i>`; }
       });
       this.fx.innerHTML = h;
     }
@@ -674,9 +684,9 @@
   const sectionHTML = (id, icon, title, body, open) => `<section class="hd-sec${open ? ' open' : ''}" data-sec="${id}"><button type="button" class="hd-sec-head" data-hd-toggle="${id}" aria-expanded="${!!open}"><span class="hd-sec-icon" aria-hidden="true">${icon}</span><span class="hd-sec-title">${title}</span><span class="hd-sec-badge" data-badge="${id}"></span><span class="hd-chev" aria-hidden="true">›</span></button><div class="hd-sec-body">${body}</div></section>`;
   const tileImg = (id) => `<img src="${spriteUrl(id)}" alt="" loading="lazy" decoding="async" draggable="false">`;
   function panelHTML() {
-    const bg = BACKGROUNDS.filter((b) => !b.legacy).map((b) => `<button type="button" class="hd-tile hd-swatch" data-hd-bg="${b.id}" title="${esc(b.name)}"><span class="hd-swatch-art" style="${b.css ? `background:${b.css}` : ''}">${b.css ? '' : '<em>Auto</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
+    const bg = BACKGROUNDS.filter((b) => !b.legacy && !b.reward).map((b) => `<button type="button" class="hd-tile hd-swatch" data-hd-bg="${b.id}" title="${esc(b.name)}"><span class="hd-swatch-art" style="${b.css ? `background:${b.css}` : ''}">${b.css ? '' : '<em>Auto</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
     const banners = BANNERS.filter((b) => !b.legacy).map((b) => `<button type="button" class="hd-tile hd-wide" data-hd-banner="${b.id}" title="${esc(b.name)}"><span class="hd-banner-prev">${b.sprites ? b.sprites.slice(0, 4).map(tileImg).join('') : '<em>None</em>'}</span><span class="hd-tile-name">${esc(b.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
-    const amb = AMBIENT.map((a) => `<button type="button" class="hd-toggle" data-hd-ambient="${a.id}" aria-pressed="false"><span class="hd-toggle-icon" aria-hidden="true">${a.icon}</span><span class="hd-toggle-text"><b>${a.name}</b><small>${a.hint}</small></span><span class="hd-switch" aria-hidden="true"></span></button>`).join('');
+    const amb = AMBIENT.filter((a) => !a.reward).map((a) => `<button type="button" class="hd-toggle" data-hd-ambient="${a.id}" aria-pressed="false"><span class="hd-toggle-icon" aria-hidden="true">${a.icon}</span><span class="hd-toggle-text"><b>${a.name}</b><small>${a.hint}</small></span><span class="hd-switch" aria-hidden="true"></span></button>`).join('');
     const pats = PATTERNS.filter((p) => !p.legacy).map((p) => `<button type="button" class="hd-tile hd-swatch" data-hd-pattern="${p.id}" title="${esc(p.name)}"><span class="hd-swatch-art hd-pat-prev" style="${p.sprite ? `background-image:url(${spriteUrl(p.sprite)});background-size:44px` : p.css ? `background-image:${p.css};background-size:${Math.round(p.size / 2.2)}px;${p.pos ? 'background-position:' + p.pos.split(',').map((v) => v.trim().replace(/(\d+)px/g, (m, n) => Math.round(n / 2.2) + 'px')).join(',') : ''}` : ''}">${p.id === 'none' ? '<em>None</em>' : ''}</span><span class="hd-tile-name">${esc(p.name)}</span><span class="hd-check" aria-hidden="true">✓</span></button>`).join('');
     const christmasSoon = `<div class="hd-soon">
       <div class="hd-soon-art" aria-hidden="true"><span class="hd-soon-flake f1">❄</span><span class="hd-soon-flake f2">❄</span><span class="hd-soon-flake f3">❄</span><span class="hd-soon-tree">🎄</span><span class="hd-soon-flake f4">❅</span><span class="hd-soon-flake f5">❆</span></div>
@@ -934,13 +944,16 @@
 @keyframes hdTwinkle { from { opacity:.15; transform:scale(.7); } to { opacity:1; transform:scale(1.2); } }
 .hd-firefly { position:absolute; width:5px; height:5px; border-radius:50%; background:#E9FF9A; box-shadow:0 0 10px 3px rgba(210,255,120,.55); animation:hdWander var(--d) ease-in-out var(--dl) infinite alternate, hdTwinkle 2.6s ease-in-out infinite alternate; }
 @keyframes hdWander { from { transform:translate(0,0); } to { transform:translate(var(--x),var(--y)); } }
+.hd-holly { position:absolute; width:var(--s); height:var(--s); border-radius:40%; animation:hdTwinkle var(--d) ease-in-out var(--dl) infinite alternate; }
+.hd-holly-leaf { background:radial-gradient(circle,#4CAF6D,#1F6B3A 65%,transparent 80%); box-shadow:0 0 6px 1px rgba(76,175,109,.5); }
+.hd-holly-berry { border-radius:50%; background:radial-gradient(circle,#FF8A8A,#C23A46 65%,transparent 80%); box-shadow:0 0 6px 1px rgba(194,58,70,.55); }
 .hd-fx-glow { inset:auto; width:70%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(255,190,90,.3),transparent 65%); animation:hdBreathe 9s ease-in-out infinite; }
 .hd-fx-glow.a { left:-20%; bottom:-35%; }
 .hd-fx-glow.b { right:-18%; top:-30%; background:radial-gradient(circle,rgba(245,217,138,.22),transparent 65%); animation-delay:-4s; }
 @keyframes hdBreathe { 0%,100% { opacity:.55; } 50% { opacity:1; } }
 .hd-fx-candle { position:absolute; left:0; right:0; bottom:0; height:55%; background:radial-gradient(ellipse at 50% 110%,rgba(255,150,40,.42),transparent 62%); animation:hdFlicker 2.4s ease-in-out infinite; }
 @keyframes hdFlicker { 0%,100% { opacity:.7; } 20% { opacity:1; } 45% { opacity:.62; } 70% { opacity:.95; } }
-@media (prefers-reduced-motion: reduce) { .hd-ember, .hd-star, .hd-firefly, .hd-fx-glow, .hd-fx-candle, .hd-banner img, .hd-hang img, .hub-editor-btn { animation:none; } }
+@media (prefers-reduced-motion: reduce) { .hd-ember, .hd-star, .hd-firefly, .hd-holly, .hd-fx-glow, .hd-fx-candle, .hd-banner img, .hd-hang img, .hub-editor-btn { animation:none; } }
 
 /* Editor Mode: messages hidden (never deleted), chatting disabled */
 .main-chat.hub-editor-on > #messages-list, .main-chat.hub-editor-on > #chat-input-container, .main-chat.hub-editor-on > #hub-search-panel,
@@ -1127,5 +1140,9 @@
 `; (document.head || document.documentElement).appendChild(st);
   }
 
-  window.NexoraHubDecors = { enter: enterEditor, exit: exitEditor, isOn: () => editorOn, kindOf: KIND, catalog: { SPRITES, BACKGROUNDS, BANNERS, AMBIENT, PATTERNS } };
+  // refresh: re-paints the live Chat Mode decor layer for whichever Hub is currently open (a no-op,
+  // via hideChatDecor(), if that's not the Hub that changed) — used by festive/equipment.js after it
+  // equips/unequips a reward-granted background or ambient effect directly on hub.decor, so the
+  // change shows immediately without requiring the full Hub Editor to be opened.
+  window.NexoraHubDecors = { enter: enterEditor, exit: exitEditor, isOn: () => editorOn, kindOf: KIND, refresh: applyChatDecor, catalog: { SPRITES, BACKGROUNDS, BANNERS, AMBIENT, PATTERNS } };
 })();
