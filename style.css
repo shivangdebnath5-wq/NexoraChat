@@ -2197,3 +2197,133 @@ body.cursor-candy-cane, body.cursor-candy-cane * {
 .inv-hub-select-row { grid-column:1/-1; margin-bottom:4px; display:flex; align-items:center; gap:8px; font-size:12px; color:#CFC9B8; }
 .inv-hub-select { padding:5px 8px; border-radius:8px; border:1px solid rgba(217,182,111,.3); background:rgba(0,0,0,.25); color:#F4F1E8; font-size:12px; }
 .inv-hub-note { grid-column:1/-1; font-size:12px; color:#CFC9B8; opacity:.85; }
+
+/* =========================================================================
+   SUGAR & SNOW — Christmas Cursor Collection (festive/sugar-snow-cursors.js)
+   -------------------------------------------------------------------------
+   One coordinated, ownable cursor set. Everything that swaps the actual
+   mouse cursor is scoped under body.cursor-sugar-snow AND to fine-pointer
+   devices only (@media (hover:hover) and (pointer:fine)) per spec section
+   5 — touchscreens simply keep Nexora's normal cursors/behaviour
+   throughout this whole block, nothing here ever forces a custom cursor
+   onto one.
+   ========================================================================= */
+@media (hover: hover) and (pointer: fine) {
+
+  /* 1. Candy Cane Arrow — default. Reuses the EXISTING single Candy Cane
+     Cursor artwork/hotspot as-is (see body.cursor-candy-cane above). */
+  body.cursor-sugar-snow, body.cursor-sugar-snow * {
+    cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCI+CiAgPGRlZnM+CiAgICA8cGF0dGVybiBpZD0iYyIgd2lkdGg9IjYiIGhlaWdodD0iNiIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IHdpZHRoPSI2IiBoZWlnaHQ9IjYiIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgPHJlY3Qgd2lkdGg9IjMiIGhlaWdodD0iNiIgZmlsbD0iI2QxMjgzYiIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KICA8cGF0aCBkPSJNOSAyNiBMOSAxMiBROSA0IDE3IDQgUTIzIDQgMjMgOSBRMjMgMTMgMTggMTMgUTE0IDEzIDE0IDEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYykiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkgMjYgTDkgMTIgUTkgNCAxNyA0IFEyMyA0IDIzIDkgUTIzIDEzIDE4IDEzIFExNCAxMyAxNCAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGMxMTIwIiBzdHJva2Utd2lkdGg9IjUuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjE4Ii8+Cjwvc3ZnPg==") 4 4, auto;
+  }
+
+  /* 2. Gingerbread Man — pointer, over buttons/links/anything clickable. */
+  body.cursor-sugar-snow a,
+  body.cursor-sugar-snow button,
+  body.cursor-sugar-snow [role="button"],
+  body.cursor-sugar-snow [onclick],
+  body.cursor-sugar-snow select,
+  body.cursor-sugar-snow summary,
+  body.cursor-sugar-snow label[for],
+  body.cursor-sugar-snow input[type="button"],
+  body.cursor-sugar-snow input[type="submit"],
+  body.cursor-sugar-snow .inv-cat,
+  body.cursor-sugar-snow .inv-equip-btn,
+  body.cursor-sugar-snow .hub-row {
+    cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4Ij4KICA8Zz4KICAgIDxyZWN0IHg9IjkiIHk9IjIiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIyIiBmaWxsPSIjOEI1QTJCIiBzdHJva2U9IiM1QjNBMUEiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHJlY3QgeD0iNiIgeT0iOSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjExIiByeD0iMyIgZmlsbD0iIzlCNkIzNiIgc3Ryb2tlPSIjNUIzQTFBIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjEwIiB3aWR0aD0iNSIgaGVpZ2h0PSIzLjQiIHJ4PSIxLjYiIGZpbGw9IiM5QjZCMzYiIHN0cm9rZT0iIzVCM0ExQSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8cmVjdCB4PSIxOSIgeT0iMTAiIHdpZHRoPSI1IiBoZWlnaHQ9IjMuNCIgcng9IjEuNiIgZmlsbD0iIzlCNkIzNiIgc3Ryb2tlPSIjNUIzQTFBIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxyZWN0IHg9IjciIHk9IjE5IiB3aWR0aD0iNC40IiBoZWlnaHQ9IjciIHJ4PSIxLjYiIGZpbGw9IiM5QjZCMzYiIHN0cm9rZT0iIzVCM0ExQSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8cmVjdCB4PSIxNC42IiB5PSIxOSIgd2lkdGg9IjQuNCIgaGVpZ2h0PSI3IiByeD0iMS42IiBmaWxsPSIjOUI2QjM2IiBzdHJva2U9IiM1QjNBMUEiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPGNpcmNsZSBjeD0iMTEuNiIgY3k9IjUiIHI9IjAuOSIgZmlsbD0iIzJBMUEwRSIvPgogICAgPGNpcmNsZSBjeD0iMTUuNCIgY3k9IjUiIHI9IjAuOSIgZmlsbD0iIzJBMUEwRSIvPgogICAgPHBhdGggZD0iTTExLjYgNy4xIFExMyA4LjEgMTQuNCA3LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRjZFNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMTMiIGN5PSIxMiIgcj0iMSIgZmlsbD0iI0QxMjgzQiIvPgogICAgPGNpcmNsZSBjeD0iMTMiIGN5PSIxNS40IiByPSIxIiBmaWxsPSIjRkZGNkU2Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjE4LjgiIHI9IjEiIGZpbGw9IiNEMTI4M0IiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjEyLjYiIHdpZHRoPSI1IiBoZWlnaHQ9IjEuNCIgcng9IjAuNyIgZmlsbD0iI0ZGRjZFNiIvPgogICAgPHJlY3QgeD0iMTkiIHk9IjEyLjYiIHdpZHRoPSI1IiBoZWlnaHQ9IjEuNCIgcng9IjAuNyIgZmlsbD0iI0ZGRjZFNiIvPgogICAgPHJlY3QgeD0iNyIgeT0iMjQuMiIgd2lkdGg9IjQuNCIgaGVpZ2h0PSIxLjQiIHJ4PSIwLjciIGZpbGw9IiNGRkY2RTYiLz4KICAgIDxyZWN0IHg9IjE0LjYiIHk9IjI0LjIiIHdpZHRoPSI0LjQiIGhlaWdodD0iMS40IiByeD0iMC43IiBmaWxsPSIjRkZGNkU2Ii8+CiAgPC9nPgo8L3N2Zz4=") 8 2, pointer;
+  }
+  body.cursor-sugar-snow a:hover, body.cursor-sugar-snow button:hover,
+  body.cursor-sugar-snow [role="button"]:hover {
+    box-shadow: 0 0 0 2px rgba(209,40,59,.18), 0 0 8px 1px rgba(244,217,138,.22);
+    transition: box-shadow .15s ease;
+  }
+
+  /* 3. Frostflake I-Beam — text inputs, chatboxes, editable areas. */
+  body.cursor-sugar-snow input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]),
+  body.cursor-sugar-snow textarea,
+  body.cursor-sugar-snow [contenteditable="true"] {
+    cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4Ij4KICA8Zz4KICAgIDxyZWN0IHg9IjkiIHk9IjMiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyLjIiIHJ4PSIxIiBmaWxsPSIjRTlGOEZGIiBzdHJva2U9IiM3RkI5RDYiIHN0cm9rZS13aWR0aD0iMC42Ii8+CiAgICA8cmVjdCB4PSI5IiB5PSIyMi44IiB3aWR0aD0iMTAiIGhlaWdodD0iMi4yIiByeD0iMSIgZmlsbD0iI0U5RjhGRiIgc3Ryb2tlPSIjN0ZCOUQ2IiBzdHJva2Utd2lkdGg9IjAuNiIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjQuNiIgd2lkdGg9IjIiIGhlaWdodD0iMTguOCIgZmlsbD0iI0FFRUZGRiIgc3Ryb2tlPSIjN0ZCOUQ2IiBzdHJva2Utd2lkdGg9IjAuNSIvPgogICAgPGcgc3Ryb2tlPSIjQ0ZFRkZGIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPHBhdGggZD0iTTIyIDQgTDIyIDkiLz4KICAgICAgPHBhdGggZD0iTTE5LjUgNi41IEwyNC41IDYuNSIvPgogICAgICA8cGF0aCBkPSJNMjAuMiA0LjcgTDIzLjggOC4zIi8+CiAgICAgIDxwYXRoIGQ9Ik0yMy44IDQuNyBMMjAuMiA4LjMiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==") 14 14, text;
+  }
+  /* subtle icy shimmer on focus — decorative border glow only, the native
+     caret and typing are completely untouched. */
+  body.cursor-sugar-snow input:focus, body.cursor-sugar-snow textarea:focus,
+  body.cursor-sugar-snow [contenteditable="true"]:focus {
+    animation: ssFrostShimmer 2.4s ease-in-out infinite;
+  }
+
+  /* 5. Northstar — precision/special selection: the Hub decoration editor's
+     own resize/rotate handles (festive/hub-decors.js's .hd-h-rot/.hd-h-size),
+     a restrained golden glow added on hover without touching the layout. */
+  body.cursor-sugar-snow .hd-h-rot, body.cursor-sugar-snow .hd-h-size {
+    cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4Ij4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9Im5zLWdsb3ciIHg9Ii02MCUiIHk9Ii02MCUiIHdpZHRoPSIyMjAlIiBoZWlnaHQ9IjIyMCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iYiIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMTQiIGN5PSIxNCIgcj0iOSIgZmlsbD0iI0Y0RDk4QSIgb3BhY2l0eT0iMC4xOCIvPgogIDxwYXRoIGZpbHRlcj0idXJsKCNucy1nbG93KSIgZmlsbD0iI0Y0RDk4QSIgc3Ryb2tlPSIjQzlBNjU2IiBzdHJva2Utd2lkdGg9IjAuNiIKICAgIGQ9Ik0xNCA0IEwxNi40IDExLjEgTDI0IDExLjMgTDE3LjkgMTUuOCBMMjAuMSAyMyBMMTQgMTguNyBMNy45IDIzIEwxMC4xIDE1LjggTDQgMTEuMyBMMTEuNiAxMS4xIFoiLz4KPC9zdmc+") 14 14, crosshair;
+  }
+  body.cursor-sugar-snow .hd-h-rot:hover, body.cursor-sugar-snow .hd-h-size:hover {
+    filter: drop-shadow(0 0 3px rgba(244,217,138,.65));
+  }
+
+  /* 6. Holly — grab/grabbing, on Nexora's existing draggable elements. */
+  body.cursor-sugar-snow .banner-editor-frame,
+  body.cursor-sugar-snow .hd-scene.is-editable .hd-item,
+  body.cursor-sugar-snow #gs-card-canvas {
+    cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4Ij4KICA8Zz4KICAgIDxwYXRoIGQ9Ik0xNCA2IEM5IDQgNiA5IDkuNSAxMyBDNi41IDE0LjQgNyAxOS4yIDExIDE5IEMxMC40IDIyLjYgMTUgMjQgMTYuNiAyMC44IEMxOS42IDIyLjggMjMgMTkuMiAyMC42IDE2LjIgQzI0LjQgMTUuNCAyMy42IDEwLjIgMTkuOCAxMC40IEMyMC42IDYuNiAxNi40IDQuNCAxNCA3LjQgWiIKICAgICAgZmlsbD0iIzJGNkIzQyIgc3Ryb2tlPSIjMUM0NTI2IiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgPGNpcmNsZSBjeD0iMTMiIGN5PSIxNS40IiByPSIxLjciIGZpbGw9IiNEMTI4M0IiLz4KICAgIDxjaXJjbGUgY3g9IjE2LjQiIGN5PSIxNi42IiByPSIxLjciIGZpbGw9IiNEMTI4M0IiLz4KICAgIDxjaXJjbGUgY3g9IjE0LjQiIGN5PSIxOC42IiByPSIxLjciIGZpbGw9IiNEMTI4M0IiLz4KICA8L2c+Cjwvc3ZnPg==") 14 14, grab;
+  }
+  body.cursor-sugar-snow .banner-editor-frame:active,
+  body.cursor-sugar-snow .hd-item.is-dragging,
+  body.cursor-sugar-snow #gs-card-canvas.is-dragging {
+    cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4Ij4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxNCAxNCkgc2NhbGUoMC45MikiIHRyYW5zZm9ybS1vcmlnaW49IjE0IDE0Ij4KICAgIDxwYXRoIGQ9Ik0xNCA2IEM5IDQgNiA5IDkuNSAxMyBDNi41IDE0LjQgNyAxOS4yIDExIDE5IEMxMC40IDIyLjYgMTUgMjQgMTYuNiAyMC44IEMxOS42IDIyLjggMjMgMTkuMiAyMC42IDE2LjIgQzI0LjQgMTUuNCAyMy42IDEwLjIgMTkuOCAxMC40IEMyMC42IDYuNiAxNi40IDQuNCAxNCA3LjQgWiIKICAgICAgZmlsbD0iIzI3NUMzMiIgc3Ryb2tlPSIjMTczOTFFIiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgPGNpcmNsZSBjeD0iMTMiIGN5PSIxNS40IiByPSIxLjciIGZpbGw9IiNBRDFGMzAiLz4KICAgIDxjaXJjbGUgY3g9IjE2LjQiIGN5PSIxNi42IiByPSIxLjciIGZpbGw9IiNBRDFGMzAiLz4KICAgIDxjaXJjbGUgY3g9IjE0LjQiIGN5PSIxOC42IiByPSIxLjciIGZpbGw9IiNBRDFGMzAiLz4KICA8L2c+Cjwvc3ZnPg==") 14 14, grabbing;
+  }
+}
+
+@keyframes ssFrostShimmer {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(174,239,255,.18), 0 0 8px 1px rgba(174,239,255,.22); }
+  50% { box-shadow: 0 0 0 3px rgba(174,239,255,.32), 0 0 14px 2px rgba(174,239,255,.4); }
+}
+
+/* 4. Present — shown only for the duration of a real async wait (file/image
+   upload, GIF search), never while idle. A small JS-positioned element that
+   follows the real pointer and bounces (see sugar-snow-cursors.js), since
+   animated bitmaps aren't reliably supported as native `cursor:` images. */
+.ss-present-cursor {
+  position: fixed; left: 0; top: 0; width: 26px; height: 26px; margin: -4px 0 0 6px;
+  pointer-events: none; z-index: 99999; opacity: 0; transform: translateY(0) scale(.92);
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgdmlld0JveD0iMCAwIDI2IDI2Ij4KICA8Zz4KICAgIDxyZWN0IHg9IjQiIHk9IjExIiB3aWR0aD0iMTgiIGhlaWdodD0iMTIiIHJ4PSIxLjYiIGZpbGw9IiNEMTI4M0IiIHN0cm9rZT0iIzhjMTEyMCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8cmVjdCB4PSIyIiB5PSI3LjUiIHdpZHRoPSIyMiIgaGVpZ2h0PSI1IiByeD0iMS42IiBmaWxsPSIjOGMxMTIwIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iMiIgd2lkdGg9IjQiIGhlaWdodD0iMjEiIGZpbGw9IiNGNEQ5OEEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzLjYiIGZpbGw9IiNGNEQ5OEEiLz4KICAgIDxwYXRoIGQ9Ik0xMyA3LjUgQzkgNy41IDggMyAxMS40IDIuNCBDMTMgMi4xIDEzIDUgMTMgNy41IFoiIGZpbGw9IiNGNEQ5OEEiIHN0cm9rZT0iI0M5QTY1NiIgc3Ryb2tlLXdpZHRoPSIwLjYiLz4KICAgIDxwYXRoIGQ9Ik0xMyA3LjUgQzE3IDcuNSAxOCAzIDE0LjYgMi40IEMxMyAyLjEgMTMgNSAxMyA3LjUgWiIgZmlsbD0iI0Y0RDk4QSIgc3Ryb2tlPSIjQzlBNjU2IiBzdHJva2Utd2lkdGg9IjAuNiIvPgogIDwvZz4KPC9zdmc+"); background-size: contain; background-repeat: no-repeat;
+  transition: opacity .12s ease;
+}
+.ss-present-cursor.is-on { opacity: 1; animation: ssPresentBounce 0.9s ease-in-out infinite; }
+@keyframes ssPresentBounce { 0%, 100% { transform: translateY(0) scale(.92); } 50% { transform: translateY(-7px) scale(1); } }
+body.ss-busy.cursor-sugar-snow, body.ss-busy.cursor-sugar-snow * { cursor: none !important; }
+
+/* Peppermint sparkle burst on click (see sugar-snow-cursors.js spawnSparkles) */
+.ss-sparkle {
+  position: fixed; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: var(--sc, #fff); pointer-events: none; z-index: 99998;
+  box-shadow: 0 0 4px 1px rgba(255,255,255,.6);
+  animation: ssSparkleBurst .55s ease-out forwards;
+}
+@keyframes ssSparkleBurst {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+}
+
+/* Unlock toast for the collection (mirrors .spectral-toast's layout/role) */
+.ss-unlock-toast {
+  position: fixed; right: 18px; bottom: 18px; z-index: 10000; max-width: 300px;
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
+  background: linear-gradient(135deg, #0E2233, #162B3C); border: 1px solid rgba(174,239,255,.35);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4); color: #F4F1E8; font-size: 12.5px;
+  animation: ssToastIn .25s ease;
+}
+.ss-unlock-toast strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.ss-unlock-toast button { flex: 0 0 auto; }
+.ss-unlock-toast > button:first-of-type {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(174,239,255,.5);
+  background: rgba(174,239,255,.16); color: #E9F8FF; font-weight: 700; cursor: pointer;
+}
+.ss-unlock-dismiss { background: transparent; border: 0; color: #CFC9B8; font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; }
+@keyframes ssToastIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-present-cursor.is-on { animation: none; opacity: 1; }
+  .ss-unlock-toast { animation: none; }
+  body.cursor-sugar-snow input:focus, body.cursor-sugar-snow textarea:focus,
+  body.cursor-sugar-snow [contenteditable="true"]:focus { animation: none; }
+}

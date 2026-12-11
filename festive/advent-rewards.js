@@ -71,7 +71,15 @@
     22: { id: 'theme-midnight-noel', name: 'Midnight Noel', category: 'themes', icon: '🌌', desc: 'A deep midnight-blue, star-dusted app theme.' },
     23: { id: 'msgfx-yuletide-spark', name: 'Yuletide Spark', category: 'msgfx', icon: '🎇', desc: 'A little spark of light that pops beside your messages.' },
     24: { id: 'collectible-midnight-present', name: 'Midnight Present Bundle', category: 'collectibles', icon: '🎀', desc: "A wrapped bundle of surprises, opened the night before Christmas." },
-    25: { id: 'collectible-northstar-legacy', name: 'Northstar Legacy Collection', category: 'collectibles', icon: '🌟', desc: 'The grand finale reward — a whole collection to mark the season.', grand: true }
+    25: { id: 'collectible-northstar-legacy', name: 'Northstar Legacy Collection', category: 'collectibles', icon: '🌟', desc: 'The grand finale reward — a whole collection to mark the season.', grand: true },
+
+    // Not a calendar door — "100" is just an unused key so this slots into the
+    // SAME REWARDS table/Cursors category without colliding with any of the
+    // 25 day ids above. TOTAL_DAYS (festive/advent-calendar.js) is 25, so the
+    // calendar grid/door-opening flow never iterates this far and can never
+    // grant or display it. See festive/sugar-snow-cursors.js for how this one
+    // is actually granted (a standalone unlock, not a calendar door).
+    100: { id: 'cursor-sugar-snow', name: 'Sugar & Snow Collection', category: 'cursors', icon: '🎅', desc: 'A coordinated six-piece Christmas cursor set: candy cane, gingerbread, frostflake, present, northstar and holly.' }
   };
 
   function questProfile() { return g(() => getQuestProfile(), null); }

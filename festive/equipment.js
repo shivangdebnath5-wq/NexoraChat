@@ -58,6 +58,7 @@
     'title-northstar-keeper': { kind: 'title' },
     'reaction-peppermint-pop': { kind: 'reaction' },
     'cursor-candy-cane': { kind: 'cursor' },
+    'cursor-sugar-snow': { kind: 'cursor' },
     'decor-everfrost-village': { kind: 'hub-background', value: 'everfrost-village' },
     'decor-holly-wreath': { kind: 'hub-ambient', value: 'holly' },
     'msgfx-starlight': { kind: 'msgfx' },
